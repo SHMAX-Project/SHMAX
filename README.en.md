@@ -16,29 +16,45 @@
 
 *The diagram uses fictional messages. Screenshots below show the actual interface with demonstration data.*
 
-## Keep MAX off participants’ phones
+## Is SHMAX for you?
 
-**For personal use:** bring selected MAX chats into your private Telegram group. Read and reply from Telegram — everyday messaging does not require the MAX app on your main phone.
+**People message you in MAX; you want to reply from Telegram.** SHMAX is a self-hosted bridge for an existing MAX account. Each selected conversation gets a Telegram topic; your contacts keep using MAX.
 
-**For a company:** connect a work MAX account on a server or VPS and route chats to your teams. Staff do not need to install MAX on personal phones or share the account session: they work through Telegram with SHMAX send permissions.
+| Your workflow | Set up |
+|---|---|
+| Personal chats | One private Telegram group with a topic per MAX chat |
+| Several teams | Separate private groups and per-group permissions to reply |
+| Administrator overview | A trusted group for new chats, incoming messages and confirmed replies |
 
-**Initial sign-in is a separate step.** The owner needs a MAX account, access to its phone number and the provider’s authentication checks. MAX may require setting up 2FA in an official app on an already authorized device. SHMAX does not bypass these requirements. [How this works and where the data goes →](docs/en/max-without-phone.md)
+**Before you start:** one Debian 13 amd64 server, root/sudo access, one MAX account, a Telegram bot and a private group with topics. The MAX account owner must complete sign-in and any provider checks; an official client may be needed for 2FA setup. Daily messaging can then stay in Telegram.
 
-## Where SHMAX fits
+[Workflows step by step](docs/en/use-cases.md) · [Initial sign-in and privacy](docs/en/max-without-phone.md)
 
-**People message you in MAX; you prefer Telegram.** Connect the chats you need, give each its own topic and reply from the app you already use. Your contacts keep using MAX.
+## Quick start
 
-**You have several teams.** Route chats into separate private Telegram groups: support gets its conversations, another team gets theirs. Permissions to send to MAX are assigned per group.
+You need a **Debian 13 amd64 server**, root/sudo access, one regular MAX account and your own Telegram bot. Create a private Telegram group with **topics** enabled. Give the bot message-sending and topic-management permissions and disable Privacy Mode.
 
-**You need an overview.** Use a trusted administrator group: SHMAX can automatically create topics for new MAX chats and show incoming messages and confirmed replies.
+```bash
+curl -fsSL https://raw.githubusercontent.com/SHMAX-Project/SHMAX/main/install.sh | sudo bash
+```
 
-**It runs on your server.** You control SHMAX connections, access, stored data and backups. Use the web dashboard for configuration; keep everyday conversations in Telegram.
+The installer downloads the latest stable release, verifies the package signature and integrity, prepares Docker/Compose and prints the setup link.
 
-[Explore workflows step by step →](docs/en/use-cases.md)
+**Latest stable release — [SHMAX v0.2.1](https://github.com/SHMAX-Project/SHMAX/releases/latest).** [Release notes](release/v0.2.1/RELEASE_NOTES.en.md) · [Changelog](CHANGELOG.md).
+
+1. **Open the link and create the SHMAX owner.** This is a local dashboard account.
+2. **Connect MAX and Telegram in the wizard.** Their network settings are independent. The wizard guides you through MAX sign-in, the bot and group pairing.
+3. **Select MAX chats and approve senders.** Each chat gets a topic. Send a message from MAX and reply from Telegram to check both directions.
+
+[Installation guide](docs/en/installation.md) · [Step-by-step wizard](docs/en/first-setup.md) · [Manual installation with signature verification](docs/en/installation.md#manual-archive-installation) · [Troubleshooting](docs/en/troubleshooting.md)
+
+### Your first working conversation
+
+Start with **one chat and one approved sender**. Send a test message in MAX, find its Telegram topic, reply in that topic and check the reply in MAX. A connected dashboard alone is not delivery verification. If a direction fails, check the [event journal](docs/en/event-journal.md) before adding more chats.
 
 ## Interface
 
-The dashboard shows MAX and Telegram connectivity, groups, the queue and server resources.Resource charts share a 15-minute or one-hour time axis.
+The dashboard shows MAX and Telegram connectivity, groups, the queue and server resources. Resource charts share a 15-minute or one-hour time axis.
 
 ![SHMAX dashboard: connections, working groups, queue and resource graphs](docs/assets/screenshots/dashboard-desktop.png)
 
@@ -66,24 +82,6 @@ The dashboard shows MAX and Telegram connectivity, groups, the queue and server 
 Screenshots use demonstration connections, not customer conversations. [Screenshot provenance](docs/assets/screenshots/README.md).
 
 </details>
-
-## Quick start
-
-You need a **Debian 13 amd64 server**, root/sudo access, one regular MAX account and your own Telegram bot. Create a private Telegram group with **topics** enabled. Give the bot message-sending and topic-management permissions and disable Privacy Mode.
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/SHMAX-Project/SHMAX/main/install.sh | sudo bash
-```
-
-The installer downloads the latest stable release, verifies the package signature and integrity, prepares Docker/Compose and prints the setup link.
-
-**Latest stable release — [SHMAX v0.2.1](https://github.com/SHMAX-Project/SHMAX/releases/latest).** [Release notes](release/v0.2.1/RELEASE_NOTES.en.md) · [Changelog](CHANGELOG.md).
-
-1. **Open the link and create the SHMAX owner.** This is a local dashboard account.
-2. **Connect MAX and Telegram in the wizard.** Their network settings are independent. The wizard guides you through MAX sign-in, the bot and group pairing.
-3. **Select MAX chats and approve senders.** Each chat gets a topic. Send a message from MAX and reply from Telegram to check both directions.
-
-[Installation guide](docs/en/installation.md) · [Step-by-step wizard](docs/en/first-setup.md) · [Manual installation with signature verification](docs/en/installation.md#manual-archive-installation) · [Troubleshooting](docs/en/troubleshooting.md)
 
 ## What the current version does
 
@@ -141,3 +139,6 @@ The v0.2.1 checks covered a signed Debian 13 amd64 upgrade, data preservation, f
 If SHMAX is useful to you, star the project or share your workflow in [project issues](https://github.com/SHMAX-Project/SHMAX/issues). Keep credentials, sessions and customer conversations out of public reports.
 
 SHMAX is an independent project, unaffiliated with the companies operating MAX or Telegram. [AGPL-3.0-or-later](LICENSE) · [Third-party licenses](THIRD_PARTY_NOTICES.md) · [Name and branding](TRADEMARKS.md).
+
+Maintained by [Viacheslav Fomenko](https://github.com/viacheslav-fomenko). [More self-hosted projects](https://github.com/viacheslav-fomenko#choose-a-project).
+
