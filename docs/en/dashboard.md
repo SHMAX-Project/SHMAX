@@ -1,7 +1,8 @@
 # Dashboard
 
-The dashboard combines MAX/Telegram state, queue failures, group configuration,
-active mapping counts, administrator overview and independent network settings.
+[Русский](../ru/dashboard.md) · [All guides](README.md)
+
+If messages arrive late, check the MAX and Telegram connections and the queue first. The dashboard also shows active chat mappings for each group, administrator overview settings and links to the two network configurations.
 A validated group means its stored settings/permissions passed validation;
 the shared Telegram connection state is displayed separately.
 

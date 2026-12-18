@@ -13,4 +13,6 @@ Screenshot provenance is recorded separately in
 with fictional messages. They are not screenshots of MAX or Telegram and use no
 third-party logos. They are licensed under AGPL-3.0-or-later.
 
+The READMEs use `conversation.ru.svg` and `conversation.en.svg` on wide screens. On phones, `conversation-mobile.ru.svg` and `conversation-mobile.en.svg` show the same exchange in reading order. These diagrams use fictional messages and the [SHMAX duck](../../frontend/public/shmax-duck.svg) under AGPL-3.0-or-later.
+
 Current v0.2.1 event journal screenshots: [desktop](screenshots/event-journal-desktop.png), [mobile](screenshots/event-journal-mobile.png). Both use synthetic fixtures and real backend/SPA operations.

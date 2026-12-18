@@ -1,24 +1,24 @@
-# What SHMAX is and why
+# How SHMAX works
 
-```
-MAX (ordinary user account) ↔ SHMAX ↔ Telegram bot ↔ private
-Telegram supergroup with forum topics
-```
+[Русский](../ru/overview.md) · [All guides](README.md)
 
-Each selected MAX chat maps to its own Telegram topic. Messages
-flow both ways: replies in a topic go back to the MAX chat,
-authors are attributed (`[Name]:`), media is delivered with
-captions.
+A message arrives in MAX. SHMAX looks up the Telegram group and topic for that chat. When an approved team member replies in the topic, SHMAX sends the answer to the original MAX chat. You can include the sender’s name with each reply.
 
-Self-hosted on Debian 13 + Docker: you own the database, sessions
-and logs. THE APPLICATION IS DISPOSABLE; USER DATA IS PERSISTENT
-(`/var/lib/shmax`). Telegram may use Direct, SOCKS5, HTTP proxy or
-an Xray subscription (VLESS/Trojan, Reality); MAX and Telegram use separate configured network paths; MAX has an independent direct, HTTP, SOCKS5 or Xray connection; see [MAX networking](max-network.md). Includes ACL, backups and verified
-GitHub-Releases updates with automatic rollback.
+<picture>
+  <source media="(max-width: 700px)" srcset="../assets/conversation-mobile.en.svg">
+  <img src="../assets/conversation.en.svg" width="100%" alt="Example conversation">
+</picture>
 
-Not supported in V1: MAX bots, clustering, Xray SOCKS exposed to
-the LAN, telemetry (none exists — see ../../PRIVACY.md).
+## What to connect
 
-## v0.2.0
+Each SHMAX instance uses one regular MAX account. MAX bots cannot sign in here. Your Telegram bot can serve several [private groups](multi-group.md). One MAX chat can reach several groups. Each destination has its own delivery records and message mappings, including those for [albums](media.md).
 
-Routes, source/sender labels and send grants are configured per Telegram group. A MAX chat can have multiple destinations; administrator overview groups create topics automatically. Durable jobs and message mappings are destination-specific; albums retain their members and topic in each group. MAX networking is independent of Telegram. See [groups and access](multi-group.md), [MAX networking](max-network.md) and [media](media.md).
+For personal use, keep the Telegram group private. For a team, choose the work chats and [approve senders](users-acl.md) in each group separately. The automatic administrator overview can include personal chats.
+
+## What stays on the server
+
+SHMAX runs in Docker on Debian 13 amd64. Replacing the container leaves the database, sessions, settings and logs on disk under `/var/lib/shmax`. Keep a [backup](backups.md) off the server.
+
+Configure [MAX](max-network.md) and [Telegram](telegram-network.md) separately. Each can connect directly or use HTTP, SOCKS5 or Xray. The local Xray SOCKS port stays inside the container. Messages pass through both services. SHMAX runs without a developer-hosted relay and sends no [telemetry](../../PRIVACY.md).
+
+[First conversation](quick-start.md) · [Updates and rollback](updates.md)

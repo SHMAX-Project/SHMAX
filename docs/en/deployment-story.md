@@ -1,11 +1,12 @@
 # First deployment experience
 
-SHMAX v0.1.0 was started on the project owner's existing server. After the update,
+[Русский](../ru/deployment-story.md) · [All guides](README.md)
+
+The first deployment of SHMAX v0.1.0 ran on the project owner’s existing server. After the update,
 readiness checks reported the database, storage and runtime available.
 The owner confirmed that the updated installation was working.
 
-That experience led to a simpler installation path: a one-line installer alongside
-manual archive installation. Public release acceptance separately covered clean
+That deployment led to the [one-line installer](installation.md). The manual archive option remains available. Public release acceptance separately covered clean
 Debian 13 amd64, updates preserving synthetic data, and rollback after a forced
 candidate failure.
 

@@ -1,6 +1,8 @@
 # Telegram network: Direct / SOCKS5 / HTTP / Xray
 
-The Telegram Network step controls how the container reaches Bot API. The selected
+[Русский](../ru/telegram-network.md) · [All guides](README.md)
+
+Choose how SHMAX connects to the Telegram Bot API in the network settings. The selected
 mode persists across restarts; proxy failures never fall back to Direct.
 
 - **Direct**: Bot API is directly reachable.

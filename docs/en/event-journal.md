@@ -1,5 +1,7 @@
 # Persistent event journal
 
+[Русский](../ru/event-journal.md) · [All guides](README.md)
+
 In v0.2.1, repeated Telegram connection warnings are grouped by outage. SHMAX recovers the update success entry if the journal was temporarily busy.
 
 The administrator Journal page uses `/api/journal`, authenticated server-side,
@@ -32,6 +34,6 @@ The existing state volume persists across updates/restarts. Standard backups use
 SQLite snapshotting for the journal; portable snapshots already handle SQLite.
 Retention never prunes application databases, sessions, media, keys or backups.
 
-## Processing failure before enqueue — v0.1.3
+## Processing errors before a message enters the queue (v0.1.3)
 
 `message.processing_failed` is an ERROR with direction and correlation ID. An incoming event failed processing; a delivery queue row may not exist yet. Exception text and message contents are excluded. No separate Telegram notification is sent.

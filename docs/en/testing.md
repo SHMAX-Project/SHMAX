@@ -1,8 +1,10 @@
 # Testing
 
+[Русский](../ru/testing.md) · [All guides](README.md)
+
 The current release is [SHMAX v0.2.1](https://github.com/SHMAX-Project/SHMAX/releases/tag/v0.2.1). See the [release validation report](https://github.com/SHMAX-Project/SHMAX/releases/download/v0.2.1/validation.json) for test and signed-package results.
 
-For v0.2.1, 1,067 backend tests and 59 frontend tests passed. Debian 13 amd64 checks covered the v0.2.0 upgrade, data preservation and forced rollback. Browser checks exercised the dashboard and journal at desktop and mobile widths.
+The v0.2.1 test run passed 1,067 backend tests and 59 frontend tests. Debian 13 amd64 checks covered the v0.2.0 upgrade, data preservation and forced rollback. Browser checks exercised the dashboard and journal at desktop and mobile widths.
 
 - Backend: `cd backend && .venv/bin/python -m pytest`, one process. Controlled boundaries: MAX test-fake, local Bot API, injected GitHub HTTP and tmp_path.
 - Frontend: `cd frontend && npm run test:unit && npm run build`, including TypeScript.

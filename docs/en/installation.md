@@ -1,6 +1,8 @@
 # Install SHMAX
 
-The one-line bootstrap supports Debian 13 amd64 with systemd and root/sudo.
+[Русский](../ru/installation.md) · [All guides](README.md)
+
+Use Debian 13 amd64 with systemd, curl and root or sudo access.
 Both installation methods use the same application and persistent `/var/lib/shmax` data.
 Network access to GitHub, Debian/Docker repositories and build dependencies is required.
 
@@ -21,50 +23,48 @@ Drafts and prereleases are rejected.
 
 After successful health checks, open the printed web address and setup link in your
 browser. Re-running on an existing installation offers a safe update and preserves
-settings, keys and sessions. Confirmation is read from the terminal; unattended
-updates do not start automatically. Partial deployments require repair, not a fresh install.
+settings, keys and sessions. Confirm the update in your terminal. If a previous installation stopped halfway, follow the [recovery guide](recovery.md).
 
 ## Manual archive installation
 
-Manual installation remains supported. Download from
-[SHMAX Releases](https://github.com/SHMAX-Project/SHMAX/releases/tag/v0.2.1):
+To inspect the files first, download four files into an empty directory from [release v0.2.1](https://github.com/SHMAX-Project/SHMAX/releases/tag/v0.2.1). You need the full `shmax-v0.2.1.tar.gz` package, `SHA256SUMS`, `SHA256SUMS.sig` and `release-public.pem`. The source archive omits the built `frontend/dist`. Even a manual installation needs network access to build the container.
 
-- `shmax-v0.2.1.tar.gz`, the full production package;
-- `SHA256SUMS` and `SHA256SUMS.sig`;
-- the official repository's `deploy/bootstrap/release-public.pem` verification key.
-
-Check the public key fingerprint against the official release documentation, then:
+Check the key file’s SHA-256 against a trusted copy. The expected value for this release is `35cd7ddcf79cc3d66a1698e9be32d5d042815b9dacae08b6a088a9c03adbd4ac`. [Repository key](../../deploy/bootstrap/release-public.pem).
 
 ```bash
-openssl dgst -sha256 -verify release-public.pem -signature SHA256SUMS.sig SHA256SUMS
-sha256sum -c SHA256SUMS --ignore-missing
-tar -xzf shmax-v0.2.1.tar.gz
-cd shmax-v0.2.1
-# Inspect the full installer before execution.
+sha256sum release-public.pem
+```
+
+If the digest matches, verify the signature and the entry for this exact archive.
+
+```bash
+openssl dgst -sha256 -verify release-public.pem -signature SHA256SUMS.sig SHA256SUMS &&
+  grep -F '  shmax-v0.2.1.tar.gz' SHA256SUMS | sha256sum -c -
+```
+
+Continue only after both `Verified OK` and `shmax-v0.2.1.tar.gz: OK`. Stop on any error.
+
+```bash
+tar -xzf shmax-v0.2.1.tar.gz && cd shmax-v0.2.1
+```
+
+Review `deploy/installer/install.sh` and run it from the `shmax-v0.2.1` directory.
+
+```bash
 sudo bash deploy/installer/install.sh --mode install
 ```
 
-Stop if either verification fails. Use the production archive; the source archive
-omits built `frontend/dist`. Docker still downloads base images, dependencies and
-Xray, so a manually transferred archive does not make installation fully offline.
-
 ## Updates
 
-Latest signed stable release:
+To install the latest signed stable release, run this on the server.
 
 ```bash
 sudo shmax update
 ```
 
-A manually downloaded and verified production archive:
+SHMAX builds the image before downtime, takes and verifies a cold backup, then starts the new version. If the checks fail, it tries to restore the previous image and data. Look for the report under `/var/backups/shmax`.
 
-```bash
-sudo shmax update /absolute/path/shmax-v0.2.1.tar.gz
-```
-
-Both use the local transaction: build before downtime, verified cold backup,
-candidate startup and readiness checks, with previous-image and data rollback on
-failure. Protected reports are stored in `/var/backups/shmax`.
+[Update from a local archive](local-update.md) · [Check the result](updates.md)
 
 ## Full installer modes
 
@@ -77,8 +77,7 @@ Run from the complete extracted archive; add `--dry-run` to preview.
 | `--mode upgrade` | Refresh deployment while retaining data; back up first |
 | `--mode uninstall` | Remove application, retain data |
 
-Prefer `shmax update` for ordinary updates because it includes backup, acceptance
-and rollback. `--purge` deletes user data and requires separate confirmation.
+For routine updates, `sudo shmax update` also backs up data, checks startup and attempts rollback if needed. `--purge` deletes user data and requires separate confirmation.
 
 ## Paths and services
 
@@ -92,5 +91,3 @@ its container does not receive the Docker socket.
 
 [First setup](first-setup.md) · [Backups](backups.md) ·
 [Restore](restore.md) · [Web interface updates](updates.md).
-
-SHA-256 fingerprint of the published PEM key file: `35cd7ddcf79cc3d66a1698e9be32d5d042815b9dacae08b6a088a9c03adbd4ac`.

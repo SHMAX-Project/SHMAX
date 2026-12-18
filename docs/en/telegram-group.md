@@ -1,10 +1,12 @@
-# Telegram group / forum / topics
+# Connect a Telegram group
 
-1. Create a group and add your bot.
+[Русский](../ru/telegram-group.md) · [All guides](README.md)
+
+1. Create a private group and add your bot.
 2. Enable Topics (Forum/Supergroup).
 3. Promote the bot to administrator with send-message and manage-topic rights.
 4. In SHMAX, request a one-time pairing code.
-5. Send `/shmax_connect <CODE>` in **General**.
+5. Send `/shmax_connect CODE` in **General**, replacing `CODE` with the pairing code.
 6. SHMAX discovers and validates the group; no manual chat_id is needed.
 
 If pairing fails, check Topics, bot permissions, Telegram connectivity, the live
@@ -53,6 +55,4 @@ See [Telegram network](telegram-network.md) for connectivity limitations and
 
 “Подпись в MAX” (`nickname`) is configured on the SHMAX user card. Sync refreshes Telegram name, username, membership and Telegram-admin status while preserving the local signature and ACL. After a Telegram profile rename, “Анна” still produces `[Анна]: Клиенту уже ответили.` The Telegram profile is unchanged. See [Users and ACL](users-acl.md#signature-in-max).
 
-## v0.2.0
-
-Routes, source/sender labels and send grants are configured per Telegram group. A MAX chat can have multiple destinations; administrator overview groups create topics automatically. Durable jobs and message mappings are destination-specific; albums retain their members and topic in each group. MAX networking is independent of Telegram. See [groups and access](multi-group.md), [MAX networking](max-network.md) and [media](media.md).
+[Groups and administrator overview](multi-group.md)

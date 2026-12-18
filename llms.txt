@@ -1,17 +1,16 @@
-# llms.txt — SHMAX
+# SHMAX
 
-SHMAX — самостоятельно размещаемый мост MAX ↔ Telegram. Один аккаунт MAX
-может пересылать сообщения и вложения в темы нескольких закрытых супергрупп
-Telegram. Мост сохраняет ответы в обе стороны и проверяет права отправки
-по группам. Поддерживаемая платформа — Debian 13 amd64. ODROID-XU4 (ARMv7)
-остаётся экспериментальной целью. Данные хранятся в /var/lib/shmax отдельно
-от контейнера приложения.
+SHMAX connects one MAX account to private Telegram groups on a Debian 13 amd64 server. Each topic maps to a MAX chat. Telegram controls who can read the group. SHMAX checks send permissions per group. ARM64 and ARMv7 builds are experimental.
+
+[English guide](docs/en/README.md) · [First conversation](docs/en/quick-start.md) · [Delivery problems](docs/en/troubleshooting.md) · [Update](docs/en/updates.md) · [Restore](docs/en/restore.md) · [Operations](docs/AI_ASSISTANT_GUIDE.en.md)
+
+SHMAX связывает чаты одного аккаунта MAX с темами закрытых групп Telegram. Для каждой группы можно выбрать чаты и разрешить отправку отдельным сотрудникам. [Установку и обновление](docs/ru/installation.md) проверяли на Debian 13 amd64. Сборки ARM64 и ARMv7 остаются экспериментальными.
 
 ## Карта
 
 - Быстрый старт: docs/ru/quick-start.md · docs/en/quick-start.md
 - Установка: docs/ru/installation.md · docs/en/installation.md
-- Мастер настройки (10 шагов или restore после владельца): docs/ru/first-setup.md
+- Мастер и восстановление после создания владельца: docs/ru/first-setup.md · docs/en/first-setup.md
 - Архитектура: docs/ru/architecture.md
 - Данные/файлы: docs/ru/data-persistence.md
 - Обновления: docs/ru/updates.md · docs/en/updates.md
@@ -20,23 +19,21 @@ Telegram. Мост сохраняет ответы в обе стороны и �
 - Бэкапы/восстановление: docs/ru/backups.md, docs/ru/restore.md
 - Безопасность: docs/ru/security.md, SECURITY.md
 - По симптомам: docs/ru/troubleshooting.md
-- Ребут/boot: docs/ru/reboot-startup.md
+- После перезагрузки: docs/ru/reboot-startup.md · docs/en/reboot-startup.md
 - ARMv7: docs/ru/odroid-xu4-armv7.md
 
 ## Для AI-ассистентов
 
-- Полный гайд: docs/AI_ASSISTANT_GUIDE.ru.md (EN:
+- Руководство: docs/AI_ASSISTANT_GUIDE.ru.md (EN:
   docs/AI_ASSISTANT_GUIDE.en.md). Правила: не запрашивать секреты,
-  не удалять /var/lib/shmax, различать внутренний health и
-  хост-доступность, обновления — только релизы, не git pull.
+  не удалять /var/lib/shmax, проверять готовность внутри контейнера и доступность панели с сервера по отдельности, для обновления использовать официальные выпуски.
 
 ## Безопасность
 
-Токен бота, API Hash, Xray-подписка и VLESS/Trojan — в SecretStore
-(/var/lib/shmax/secrets, AES-256-GCM). Сессия MAX — отдельный файл 0600.
-Локальные копии могут содержать мастер-ключ и plaintext; portable v2 .shmax всегда зашифрован паролем целиком.
-Portable v2 UI экспортирует один обязательно зашифрованный .shmax и предлагает
-restore после создания нового владельца. Пароль храните отдельно; старые веб-сеансы
+Токен бота, API Hash, Xray-подписка и данные VLESS/Trojan хранятся в SecretStore
+(/var/lib/shmax/secrets, AES-256-GCM). Сеанс MAX хранится в отдельном файле с правами 0600.
+Локальные копии могут содержать мастер-ключ и незашифрованные данные.
+Для переноса панель создаёт один зашифрованный файл .shmax. Восстановление доступно после создания нового владельца. Пароль храните отдельно; старые веб-сеансы
 отзываются, Telegram ACL/подписи сохраняются. Не запускайте источник и назначение
 одновременно. Никогда не передавайте секреты, сеансы, архивы или пароль в поддержку.
 
@@ -44,20 +41,13 @@ restore после создания нового владельца. Парол�
 
 - Архитектура: docs/ru/architecture.md
 - Диагностика: docs/ru/diagnostics.md · docs/en/diagnostics.md
-- Лицензия: AGPL-3.0-or-later (LICENSE); бренд — TRADEMARKS.md
+- [Лицензия AGPL-3.0-or-later](LICENSE) · [Название и символика](TRADEMARKS.md)
 
 ## Участники Telegram
 
-Сеть MAX настраивается независимо: direct, HTTP, SOCKS5 или Xray. Полная синхронизация необязательна: API ID + API Hash из
-my.telegram.org, существующий BOT, без userbot/человеческого входа. Импортирует
-молчавших участников; ручная кнопка «Синхронизировать с Telegram» в Users.
-Будущие изменения: chat_member; запасной способ: видимые сообщения. Новые
-участники не одобрены/read_only; Telegram admin не даёт SHMAX admin. Отсутствие
-настроек и ошибки sync не останавливают мост. getMe не доказывает доставку
-сообщений конкретной группы; предупреждение Privacy Mode требует проверки
-прав, BotFather и живого сообщения.
-- RU: docs/ru/telegram-group.md, docs/ru/users-acl.md
-- EN: docs/en/telegram-group.md, docs/en/users-acl.md
+Для полной синхронизации участников бот использует API ID и API Hash из my.telegram.org. Личный аккаунт Telegram ему не нужен. В разделе «Пользователи» нажмите «Синхронизировать с Telegram». Проверьте новых участников и явно разрешите отправку в нужной группе. Роль read_only и статус администратора Telegram сами по себе не дают такого разрешения.
+
+[Группа и темы](docs/ru/telegram-group.md) · [Права участников](docs/ru/users-acl.md) · [Groups](docs/en/telegram-group.md) · [Permissions](docs/en/users-acl.md)
 
 ## Текущий выпуск
 
@@ -72,7 +62,6 @@ my.telegram.org, существующий BOT, без userbot/человечес
 
 Документы: docs/ru/multi-group.md, docs/ru/max-network.md, docs/ru/dashboard.md.
 Старые копии v1 проверяются и преобразуются во временной области перед восстановлением.
-Один аккаунт MAX; чтение определяется членством Telegram, отправка — правами
-конкретной группы; история метрик в памяти до часа. Автоматического повтора
+История показателей хранится в памяти до часа. Автоматического повтора
 старых неудачных сообщений после обновления нет.
 Процесс выпуска: docs/ru/release-process.md. Секреты и серверные копии не публикуются.

@@ -1,6 +1,10 @@
-# Photos and stickers
+# Photos, albums and stickers
 
-Telegram → MAX selects the largest aiogram PhotoSize by area/size and uses `file_id`, never `file_unique_id`. `getFile` and streaming download use the same configured Bot API session: Direct, SOCKS5, HTTP or internal Xray SOCKS, without direct fallback. Validated images receive their actual format extension and go through PyMax `Photo(path=...)`, with caption and native reply ID. Custom attribution appears once, e.g. `[Роман]: Вот документ` with an actual photo. Text fallback is not successful media delivery. MAX → Telegram photos retain the existing delivery/author path.
+[Русский](../ru/media.md) · [All guides](README.md)
+
+If a caption arrives without the picture, check the file type below and look up the delivery in the [event journal](event-journal.md). A text description can arrive even when the file transfer failed.
+
+Telegram → MAX selects the largest aiogram PhotoSize by area/size and uses `file_id`, never `file_unique_id`. `getFile` and streaming download use the same configured Bot API session: Direct, SOCKS5, HTTP or internal Xray SOCKS, without direct fallback. Validated images receive their actual format extension and go through PyMax `Photo(path=...)`, with caption and native reply ID. Custom attribution appears once, e.g. `[Roman]: Here is the document.` with an actual photo. Text fallback is not successful media delivery. MAX → Telegram photos retain the existing delivery/author path.
 
 | Source | Transfer |
 | --- | --- |

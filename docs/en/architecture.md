@@ -1,5 +1,7 @@
 # Architecture
 
+[Русский](../ru/architecture.md) · [All guides](README.md)
+
 ```mermaid
 flowchart TD
     MAX[MAX account] <--> MN[MAX direct / proxy / own Xray]
@@ -13,21 +15,9 @@ flowchart TD
     API <--> GA[Admin overview with automatic topics]
 ```
 
-Host: Debian 13 runs Docker (SHMAX container), `shmax-hostd`
-(restricted host helper on a unix socket, fixed op set, no shell),
-`shmax-boot.service` (wait for bind address, repair port
-publication, host readiness), `/opt/shmax` deployment and
-`/var/lib/shmax` persistent data.
+On Debian 13, Docker runs SHMAX. The host service `shmax-hostd` accepts a fixed set of operations over a Unix socket. At startup `shmax-boot.service` waits for the configured address, checks the port mapping and tests readiness from the host. Application files live in `/opt/shmax`. The [data directory](data-persistence.md) is `/var/lib/shmax`.
 
-Component table (role / trust boundary / state / failure symptoms)
-and per-subsystem details: see [../ru/architecture.md](../ru/architecture.md)
-(canonical) — the RU table covers web frontend, FastAPI, SQLite +
-SQLAlchemy + Alembic, SecretStore, MAX/Telegram adapters, network
-abstraction, Xray, routing, queues, idempotency, reply mapping,
-echo suppression, attachments/fallback, ACL, watchdogs, installer,
-Docker/compose, hostd, update service, backup manager and boot
-orchestration.
-
+Follow the diagram from the MAX adapter to the queue. Each group has separate delivery records so that a retry for one destination can skip messages another group already received. The [Russian component table](../ru/architecture.md) lists the storage locations, trust boundaries and typical failures for each service.
 
 ## Member synchronization
 

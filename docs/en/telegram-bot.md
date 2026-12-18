@@ -1,6 +1,8 @@
 # Telegram bot
 
-1. Open @BotFather, send `/newbot` and choose a name.
+[Русский](../ru/telegram-bot.md) · [All guides](README.md)
+
+1. Send `/newbot` to @BotFather and choose a name for your bot.
 2. The username must end with `bot`.
 3. Paste the token into SHMAX. It is encrypted at rest; the API returns a mask.
 4. In BotFather, use `/setprivacy`, choose the bot → **Disable Privacy Mode**

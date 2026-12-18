@@ -1,38 +1,17 @@
-# Support / Поддержка
+# Помощь с SHMAX
 
-## Before asking / Перед вопросом
+[English](#support)
 
-1. Open or refresh **Диагностика** to load current diagnostics; use the Telegram settings connection check if needed.
-2. Filter the event journal by category and time. It records diagnostic metadata. See [English](docs/en/event-journal.md) or [русский](docs/ru/event-journal.md).
-3. Check `docs/ru/troubleshooting.md` (symptom-first).
-4. Collect a sanitized report (template below).
+Если ответ не дошёл, запишите время и направление передачи. Обновите страницу **Диагностика**, затем отфильтруйте [журнал событий](docs/ru/event-journal.md) по времени и категории. Для проблем с запуском начните с [проверки порта и служб](docs/ru/troubleshooting.md).
 
-## How to ask / Как задать вопрос
+[Сообщить об ошибке](https://github.com/SHMAX-Project/SHMAX/issues/new?template=bug.yml) · [Проблема с установкой](https://github.com/SHMAX-Project/SHMAX/issues/new?template=installation.yml)
 
-Open a GitHub issue with the template below. The more precise the
-report, the faster the answer. Russian and English are both fine.
+Укажите версию из панели, ОС, архитектуру, способ установки, состояние MAX и Telegram. Опишите, что сделали, чего ожидали и что увидели. Приведите только нужную строку ошибки. Уберите имена, номера телефонов, UUID, переписку, пароли, коды входа, токены бота, API Hash и ссылки подписок. Не прикладывайте базу, сеансы, ключи, резервные копии или полные журналы. Об уязвимости сообщите [приватно](SECURITY.md).
 
-## Sanitized support report template
+## Support
 
-```
-SHMAX version:      <output of `shmax version` or UI footer>
-Platform:           <Debian 13 / Armbian; arch amd64/arm64/armv7>
-Install mode:       <fresh install / upgrade / repair>
-Health:             <MAX: … / Telegram: … / Bridge: …>
-Recent log lines:   <docker logs shmax-web-1 --tail 50 (redacted)>
-Steps to reproduce: <exact steps>
-Expected vs actual: <what should happen / what happens>
-```
+If a reply went missing, note the time and direction. Refresh **Diagnostics**, then filter the [event journal](docs/en/event-journal.md) by time and category. For startup problems, [check the port and services](docs/en/troubleshooting.md).
 
-## DO NOT include / Никогда не прикладывайте
+[Report a bug](https://github.com/SHMAX-Project/SHMAX/issues/new?template=bug.yml) · [Installation issue](https://github.com/SHMAX-Project/SHMAX/issues/new?template=installation.yml)
 
-- Telegram API Hash
-- Telegram bot token (полностью или частично)
-- MAX login/phone/password/2FA secrets
-- Xray subscription URL, VLESS UUID, Trojan password
-- session files (`/var/lib/shmax/sessions/**`)
-- SecretStore key material (`/var/lib/shmax/secrets/**`)
-- full unredacted logs
-
-Logs may contain identifiers — always redact anything that looks
-like a token, UUID or phone number.
+Include the version shown in the dashboard, OS, architecture, installation method and MAX and Telegram status. Describe what you tried, what you expected and what happened. Quote only the relevant error line. Remove names, phone numbers, UUIDs, messages, passwords, login codes, bot tokens, API hashes and subscription URLs. Keep databases, session files, keys, backups and complete logs private. [Report vulnerabilities privately](SECURITY.md).

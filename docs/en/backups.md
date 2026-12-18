@@ -1,8 +1,10 @@
 # Backups
 
+[Русский](../ru/backups.md) · [All guides](README.md)
+
 ## Local recovery
 
-“Создать локальную копию” creates an on-device recovery archive containing SQLite, configuration, state, sessions and SecretStore **including its master key**. Ordinary local backups are not encrypted as a whole. Mode 0600 is access control, not encryption. Never attach these archives to support tickets or public issues.
+Choose **Create local backup** (“Создать локальную копию”) to save an archive on the server containing SQLite, configuration, state, sessions and SecretStore **including its master key**. Ordinary local backups are not encrypted as a whole. Anyone with a readable copy may be able to recover the secrets, even if the original file had mode `0600`. Never attach these archives to support tickets or public issues.
 
 ## Portable encrypted export
 

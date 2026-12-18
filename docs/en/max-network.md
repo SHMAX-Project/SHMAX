@@ -1,6 +1,8 @@
-# Independent MAX network (v0.2.0)
+# Test the connection to MAX
 
-Configure MAX networking before phone authentication, or later through
+[Русский](../ru/max-network.md) · [All guides](README.md)
+
+Configure MAX before signing in with your phone number, or later through
 MAX → Network. Choose direct, HTTP CONNECT, SOCKS5 or an Xray subscription.
 Save ordinary proxy settings; fetch, select and apply an Xray node. Then check
 the saved connection. This tests TCP/TLS without logging in, requesting SMS

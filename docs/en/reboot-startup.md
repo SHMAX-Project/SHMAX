@@ -1,23 +1,23 @@
-# Reboot / startup orchestration
+# Dashboard access after a reboot
 
-Reproduced on real Debian 13: Docker restored the container before
-the LAN address existed → bind failed (Exited 128); later a plain
-start produced a healthy container WITHOUT a published port.
-`shmax-boot.service` (After=docker.service, network-online.target;
-Restart=on-failure) waits bounded for the configured bind address
-to actually exist, force-recreates the container when the
-publication is missing/broken, verifies `docker port`, then curls
-`/health/ready` on the bind URL. Boot orchestration and the local UI do not
-require Internet; message delivery needs MAX and Telegram connectivity. Data is preserved.
+[Русский](../ru/reboot-startup.md) · [All guides](README.md)
 
-Boot also depends on `shmax-hostd.service`: the helper must create its socket before
-the container starts. Boot reads SHMAX_BIND_ADDR/SHMAX_PORT from `/opt/shmax/.env`
-without executing shell commands. An explicit 0.0.0.0 bind uses loopback for HTTP
-checks; ordinary LAN bindings are never widened to wildcard. After the address
-appears, exact port publication and host readiness are verified; incorrect or
-missing mappings trigger recreation. Wait/retry checks are bounded; systemd
-retries failures with backoff.
+On Debian 13, Docker sometimes started the container before the host had its LAN address. The first attempt failed with `cannot assign requested address` and exit code 128. A manual restart could then show a healthy container with no published port.
 
-## Host address and automatic startup
+## What to check
 
-The configured bind address must survive reboot: use a DHCP reservation or persistent host addressing. SHMAX waits for that address; it cannot reserve a DHCP lease. After an upgrade, check application and hostd versions, host-address readiness, MAX/Telegram, published ports and journal; repeat after an authorized reboot without manually starting services. Do not widen the bind address to bypass an addressing error. v0.2.0 was verified through component restarts and a full existing Debian VM reboot with data preserved.
+```bash
+sudo systemctl status shmax-boot.service shmax-hostd.service --no-pager
+sudo docker port shmax-web-1
+sudo journalctl -u shmax-boot.service -n 50 --no-pager
+```
+
+Compare the address and port with `SHMAX_BIND_ADDR` and `SHMAX_PORT` in `/opt/shmax/.env`. If the address changed, use a DHCP reservation or a static address. Keep the dashboard bound to the intended interface.
+
+## How startup works
+
+Once Docker is running and `shmax-hostd.service` has created its socket, `shmax-boot.service` reads the address and port without executing shell commands from the environment file. The script `/opt/shmax/boot/shmax-boot.sh` waits for the address to appear on the interface. The system can reach `network-online.target` before that happens.
+
+If the container is down or the port mapping is wrong, the service recreates the container with its data intact. It checks `docker port`, then requests `/health/ready` at the host address. For a binding of `0.0.0.0`, it checks `127.0.0.1`. The wait has a time limit. On failure, systemd retries after a pause.
+
+You can open the local dashboard without Internet access. Once MAX and Telegram reconnect, [test a conversation](quick-start.md).

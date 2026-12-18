@@ -1,6 +1,8 @@
 # Процесс релиза
 
-Текущий стабильный выпуск — [v0.2.1](https://github.com/SHMAX-Project/SHMAX/releases/latest). Публикация и production deploy — отдельные действия по явному разрешению владельца. Исторические документы v0.1.0/v0.1.1 описывают состояние на момент тех выпусков; их теги и артефакты не заменяются.
+[English](../en/release-process.md) · [Все инструкции](README.md)
+
+Сейчас доступна стабильная версия [v0.2.1](https://github.com/SHMAX-Project/SHMAX/releases/latest). Для публикации и установки на рабочий сервер нужны отдельные решения владельца. Исторические документы v0.1.0/v0.1.1 описывают состояние на момент тех выпусков; их теги и артефакты не заменяются.
 
 1. Зафиксировать чистый public HEAD с согласованным `backend/shmax/VERSION`, Python/frontend metadata и документацией. Приватная история, серверные данные, backup и signing key не входят в public repository.
 2. Выполнить `bash scripts/build-release.sh "v$(cat backend/shmax/VERSION)" OUTPUT`. Нужны Python 3.12+, Node >=20, npm, Git и npm registry/cache. Builder экспортирует committed HEAD, проверяет VERSION и выполняет npm ci/build в изолированном экспорте; working dist/node_modules не используются.

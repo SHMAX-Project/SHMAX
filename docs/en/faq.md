@@ -1,22 +1,29 @@
-# FAQ
+# Frequently asked questions
 
-**MAX bot instead of an account?** No, V1 uses an ordinary MAX
-account. **Where is my data?** /var/lib/shmax; it survives
-updates and container recreation; backups protect against deletion or disk failure. **Internet needed at boot?** No for the UI and boot orchestration;
-message delivery needs MAX/Telegram connectivity, and updates need GitHub.
-**Custom IP/port?** Edit compose.yaml + .env in /opt/shmax.
-**Automatic updates?** Checks yes, installs manual only.
+[Русский](../ru/faq.md) · [All guides](README.md)
 
+## Does everyone need the MAX app?
 
-## Member synchronization
+Group members reply in Telegram. The owner connects one regular MAX account and needs access to its phone number. The official app may be necessary to enable two-factor authentication. A MAX bot cannot replace the account. [Sign-in details](max-without-phone.md).
 
-To import existing silent members, save optional API ID/API Hash from
-my.telegram.org on Telegram. API Hash is secret. SHMAX uses the existing bot,
-without a human userbot. On Users click “Синхронизировать с Telegram” and
-check the result. Members need not message the bot when full sync is configured.
-Future membership changes use chat_member; visible messages remain a fallback.
-Missing configuration and sync failures do not stop the bridge.
+## Why can a member read a topic but not reply?
 
-New members are unapproved and read_only; Telegram admin grants no SHMAX admin.
-Existing ACL and nickname are preserved. See
-[Telegram group](telegram-group.md#automatic-participant-discovery).
+Telegram controls access to the history. In SHMAX, choose the group under **Users**, approve the sender and check the role. New users start with `read_only`. Telegram administrators also need approval in SHMAX.
+
+To find members who haven’t posted, use [member synchronization](telegram-group.md#automatic-participant-discovery). It needs an API ID and API Hash from my.telegram.org. Keep the API Hash private. The bot tracks membership changes through `chat_member` and can identify the authors of messages it sees. Sync keeps existing permissions and sender names. The bridge works without it.
+
+## Can I share the host address with other services?
+
+Yes. Choose a free port and check `compose.yaml` and `.env` under `/opt/shmax`. Compose defaults to `127.0.0.1`, but the installer can save a LAN address. [Check the port after a reboot](reboot-startup.md).
+
+## What works without Internet access?
+
+The local dashboard can open once the host has its configured address. Delivery needs both messaging services. Release checks and downloads need GitHub. SHMAX checks for updates automatically. An administrator starts the installation.
+
+## Will my data survive an upgrade?
+
+SHMAX keeps [data](data-persistence.md) in `/var/lib/shmax` outside the container. Keep a [backup](backups.md) on separate storage in case the disk fails.
+
+## What if MAX restricts the account?
+
+Review the account requirements and contact MAX support. SHMAX follows the restrictions on the account.

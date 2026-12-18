@@ -1,9 +1,11 @@
 # Restore and migration
 
+[Русский](../ru/restore.md) · [All guides](README.md)
+
 1. Create a [portable encrypted export](backups.md) on the source; keep the single .shmax file and password separately.
 2. Stop the source SHMAX. Two instances must not poll the same Telegram Bot/operate the same MAX account concurrently. Migration does not revoke source credentials.
 3. Install SHMAX on the new Debian host and create the destination owner through the normal setup link.
-4. On “Как настроить SHMAX?”, choose “Восстановить из резервной копии”. No MAX or Telegram setup is required first.
+4. Choose **Restore from backup** (“Восстановить из резервной копии”) on the setup screen. No MAX or Telegram setup is required first.
 5. Upload the file, enter its password and inspect version/date/contents/warnings. Active data remains unchanged before confirmation.
 6. Confirm that the source is stopped and start restore.
 7. After restart, log in with the destination owner's credentials. Open the dashboard without repeating steps 2–10; verify routes, users, signatures, both directions and reboot.
@@ -16,7 +18,7 @@ Administrative authentication, CSRF, owner privilege, upload caps and rate limit
 
 Hostd receives only a random job ID, never an arbitrary command/path/password. It revalidates, migrates staging, stops the web container, preserves previous persistent directories, installs staged data with destination UID/GID, starts the container and verifies host-side `/health/ready`. Web never receives the Docker socket. An fsynced journal tracks swaps; failed startup/readiness rolls back. Interrupted swaps are recovered on hostd startup.
 
-Wrong password/corruption returns “Неверный пароль или повреждённая резервная копия” without modifying active data. Failed rollback explicitly reports `rollback_failed`; preserve /var/lib/shmax, `previous/` and the journal for owner recovery.
+If the password is wrong or the file is damaged, SHMAX reports “Неверный пароль или повреждённая резервная копия” and leaves the current data intact. Failed rollback explicitly reports `rollback_failed`; preserve /var/lib/shmax, `previous/` and the journal for owner recovery.
 
 Destination bind/IP/port/environment/hardware binaries remain local. Available MAX sessions and Telegram/Xray configuration are restored, but external services can revoke authorization. Reauthenticate only the affected integration; other configuration/routes/users remain. `/health/ready` covers DB/storage readiness, followed by owner live bridge checks.
 

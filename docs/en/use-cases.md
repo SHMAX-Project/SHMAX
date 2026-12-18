@@ -1,87 +1,31 @@
-# Three ways to use SHMAX
+# Who should receive each conversation?
 
-[Keep MAX off participants’ phones with a server or VPS](max-without-phone.md).
+[Русский](../ru/use-cases.md) · [All guides](README.md)
 
-[Install](installation.md) · [Setup wizard](first-setup.md) · [Русский](../ru/use-cases.md)
+## Personal chats
 
-SHMAX connects **one MAX account** to your Telegram bot and one or more private
-Telegram groups. It is not a public forwarding service: you run the gateway on
-your own server and choose who can use it.
+If you use Telegram every day but a few contacts only use MAX, start with a private group just for you. You only need Telegram on your phone for daily messaging. The account owner may need the [official MAX app](max-without-phone.md) to sign in.
 
-## 1. They use MAX; you reply in Telegram
+[Install SHMAX](installation.md) and follow the [wizard](first-setup.md). Connect the bot, select your MAX chats and create a topic for each. Approve yourself as a sender. Ask someone to send a photo and reply to it in the topic. Check the original MAX chat for the reply and review the [attachment limits](media.md).
 
-**Situation:** some contacts use MAX, while your day-to-day workspace is Telegram.
-You would like to avoid switching apps for every conversation.
+## Two teams share one MAX account
 
-**Set it up:**
+Suppose support answers questions about orders and accounting handles invoices. If the teams need different access to conversations, give each team its own private group. Members of a single group may be able to read each other’s topics.
 
-1. Install SHMAX and connect MAX and Telegram in the [wizard](first-setup.md).
-2. Create a private Telegram group with topics and connect it to SHMAX.
-3. Select the MAX chats you need. Map each to its own Telegram topic.
-4. Approve the participants who may reply to MAX through SHMAX.
-5. Send a test message from MAX. Reply in its Telegram topic and check that
-   the response arrives in the original MAX chat.
+1. Create two private Telegram groups. Enable topics and let the same bot send messages and manage topics in each group.
+2. Under **Telegram → Group settings**, request a separate code for each group. Send `/shmax_connect CODE` in the corresponding General topic.
+3. Choose the MAX chats for each group. A shared chat can go to both.
+4. Under **Users**, choose a group and approve its senders. Repeat for the second team.
+5. Verify the destination of a test message and check that a reply from an unapproved sender stays out of MAX.
 
-**Result:** conversations stay separate by topic. Contacts keep using MAX;
-you reply from Telegram. Attachments follow the
-[supported types and size limits](media.md).
+When someone changes teams, update [send permissions](users-acl.md) and group membership in Telegram. Removing a SHMAX grant leaves earlier messages visible.
 
-## 2. Separate groups for separate teams
+## An administrator monitors new conversations
 
-**Situation:** support needs some conversations; another team needs others.
-Not everyone should see every conversation.
+Create a separate private group. Personal chats from the MAX account may appear here. Only invite people allowed to read them.
 
-**Set it up:**
+Enable **Administrator overview** and **Automatically create topic**. Ask someone to start a new conversation in MAX. A topic should appear in the overview. Once a member of the working group replies, the confirmed reply should appear there too. An approved administrator can reply from the overview topic.
 
-1. Create a separate private Telegram group for each team. Enable topics,
-   add your bot and give it the required permissions.
-2. Pair each group in **Telegram → Group settings** using the dashboard's
-   one-time `/shmax_connect CODE` command.
-3. In the selected group, map only the required MAX chats to topics.
-4. Select that group in **Users** and approve its senders separately.
-5. Check delivery to each group and refusal for an unapproved sender.
+SHMAX skips older MAX history. Turning off the overview leaves existing mappings in place. Disable the relevant routes or the [group](multi-group.md) to stop forwarding.
 
-**Result:** one SHMAX serves several teams. A MAX chat can be mapped to multiple
-groups when needed.
-
-**Important boundary:** SHMAX permissions control sending to MAX, not reading
-Telegram history. Add and remove members in Telegram. If someone must stop
-reading a group, remove their Telegram membership as well as SHMAX send access.
-
-[Group and permission details](multi-group.md).
-
-## 3. An overview for administrators
-
-**Situation:** teams work in separate groups, but a trusted administrator needs
-an overview of new conversations and confirmed replies.
-
-**Set it up:**
-
-1. Create a separate private Telegram group for trusted participants only.
-2. Connect it to SHMAX and enable **Administrator overview**.
-3. Enable **Automatically create topic** if new chats should appear automatically.
-4. Check a new incoming MAX message, then a reply from a working group.
-   The confirmed reply should appear in the overview.
-
-**Result:** new chats get topics automatically; the overview shows incoming
-messages and confirmed replies from working groups. Authorized participants
-can also reply from the administrator topic.
-
-**Important:** personal chats from the connected MAX account may appear here.
-Choose group members accordingly. Previous MAX history is not imported
-automatically. Disabling overview does not remove existing mappings; disable
-the group or the relevant routes to stop them completely.
-
-## After setup
-
-- **Delivery stopped:** check connections, the queue and the
-  [event journal](event-journal.md). Public reports do not need message content.
-- **New teammate:** add them to the correct Telegram group, then approve sending
-  in that group through SHMAX. Telegram administrators do not gain it automatically.
-- **Update:** keep a verified [backup](backups.md), then run `sudo shmax update`
-  or update from the dashboard.
-- **Move servers:** use [encrypted export and restore](restore.md).
-  Stop the old instance before starting the new one.
-
-See the [FAQ](faq.md) and [release validation report](testing.md)
-for external API and platform limits.
+[Missing messages](troubleshooting.md) · [Updates](updates.md) · [Backups](backups.md) · [Moving servers](restore.md) · [Release tests](testing.md)

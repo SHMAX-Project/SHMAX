@@ -1,27 +1,14 @@
-# ODROID-XU4 / ARMv7 (armhf)
+# SHMAX на ODROID-XU4
 
-**Экспериментальная цель. Физическая приёмка ARMv7/ODROID-XU4 не завершена. Живая приёмка подтверждена владельцем только для Debian 13 amd64.**
+[English](../en/odroid-xu4-armv7.md) · [Все инструкции](README.md)
 
-Целевая платформа: ODROID-XU4 (ARMv7, ~2 ГиБ RAM), Debian 13 /
-Armbian.
+Сборка для ARMv7 (`armhf`) экспериментальная. Испытания на физическом ODROID-XU4 ещё не завершены. Для обычной установки используйте [Debian 13 amd64](installation.md). Однострочный установщик рассчитан на эту архитектуру.
 
-## Пакеты сборки
+Для проверки на ODROID-XU4 с Debian 13 или Armbian учитывайте 2 ГиБ оперативной памяти. Следите за очередью и оставьте время на сборку Pillow и зависимостей.
 
-zlib1g-dev, libjpeg62-turbo-dev, libpng-dev, libtiff-dev,
-libwebp-dev, libfreetype6-dev, liblcms2-dev
+| Этап | Пакеты |
+| --- | --- |
+| Сборка | `zlib1g-dev`, `libjpeg62-turbo-dev`, `libpng-dev`, `libtiff-dev`, `libwebp-dev`, `libfreetype6-dev`, `liblcms2-dev` |
+| Запуск | `libjpeg62-turbo`, `libpng16-16t64`, `libtiff6`, `libwebp7`, `libfreetype6`, `liblcms2-2`, `zlib1g` |
 
-## Пакеты рантайма
-
-libjpeg62-turbo, libpng16-16t64, libtiff6, libwebp7,
-libfreetype6, liblcms2-2, zlib1g
-
-ВНИМАНИЕ: именно `libpng16-16t64` и `libtiff6`/`libwebp7` — не
-выдуманные `libpng16-16`, `libtiff6t64` или `libwebp7t64`. Не запускайте
-`apt autoremove` бездумно на Armbian — это сносил нужные пакеты.
-
-## Замечания
-
-- Сборка образа на ARMv7 медленная (компиляция Pillow и зависимостей)
-  — это нормально, закладывайте время.
-- Ограничение 2 ГиБ RAM: держите очередь небольшой;watchdog и
-  poller рассчитаны на этот профиль.
+Перед `apt autoremove` на Armbian проверьте список удаления. В него могут попасть нужные для запуска пакеты.

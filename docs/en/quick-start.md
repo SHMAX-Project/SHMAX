@@ -1,23 +1,30 @@
-# Quick start
+# Your first conversation through SHMAX
 
-Debian 13, root, Docker (the installer installs it if missing):
+[Русский](../ru/quick-start.md) · [All guides](README.md)
 
-From the root of the complete extracted SHMAX archive:
+You need a Debian 13 amd64 server with systemd, curl and root or sudo access, a regular MAX account and a [Telegram bot](telegram-bot.md). The owner needs access to the MAX phone number. If you’re moving servers, [make a backup](backups.md) first.
+
+## On the server
 
 ```bash
-sudo bash deploy/installer/install.sh --mode install
+curl -fsSL https://raw.githubusercontent.com/SHMAX-Project/SHMAX/main/install.sh | sudo bash
 ```
 
-The installer creates the user and directories (`/opt/shmax`,
-`/var/lib/shmax`), installs Docker if needed, builds and starts
-the container, waits for `/health/ready`, and — for a FIRST
-install only — prints the one-time setup URL + QR code.
-Upgrade/repair never require a setup token.
+The installer verifies the signed release, prepares Docker and the directories `/opt/shmax` and `/var/lib/shmax`, starts the container and waits for `/health/ready`. A fresh installation prints a one-time setup link. Keep it private. If you already downloaded the archive, use the [manual installation guide](installation.md#manual-archive-installation).
 
-Then open the URL in your LAN and follow the 10-step wizard
-(first-setup.md).
+## In your browser and Telegram
 
-Check `systemctl status shmax-boot.service`,
-`docker compose -f /opt/shmax/compose.yaml ps`, and host readiness at
-`http://<bind-address>:<port>/health/ready`. Use the actual bind/port from
-/opt/shmax/.env: probe 127.0.0.1 for 0.0.0.0, or the configured LAN address.
+1. Open the link on a device that can reach the dashboard. Create the owner account and start the [wizard](first-setup.md).
+2. Sign in to MAX. Connect the bot and a [private group with topics](telegram-group.md). Send `/shmax_connect CODE` in General, replacing `CODE` with the one-time pairing code from the dashboard.
+3. Select one MAX chat and approve one group member to reply. Ask someone to write in that MAX chat. Reply in the matching Telegram topic and check that the reply reached the original chat.
+
+## If the dashboard won’t open
+
+```bash
+sudo systemctl status shmax-boot.service --no-pager
+sudo docker compose -f /opt/shmax/compose.yaml ps
+```
+
+Check `SHMAX_BIND_ADDR` and `SHMAX_PORT` in `/opt/shmax/.env`. On the server, request `/health/ready` at that address and port. Use `127.0.0.1` for a bind address of `0.0.0.0`. For a LAN binding, use that specific address. Keep the environment file private.
+
+[Missing replies](troubleshooting.md) · [Container recovery](recovery.md)

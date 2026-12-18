@@ -1,14 +1,12 @@
 # Contributing / Участие в разработке
 
-Thanks for considering a contribution! Language: Russian and
-English are both welcome; Russian is canonical for user-facing
-text.
+Write in Russian or English. For user guides, keep the [Russian](docs/ru/README.md) and [English](docs/en/README.md) versions in sync. Russian is the reference for user-facing text.
 
 ## Как помочь проекту
 
 - **Нашли ошибку?** Откройте [сообщение об ошибке](https://github.com/SHMAX-Project/SHMAX/issues/new?template=bug.yml). Укажите версию SHMAX, ОС и архитектуру, шаги воспроизведения, ожидаемый и фактический результат. Приложите только очищенные от секретов логи.
 - **Проблема с установкой?** Используйте [шаблон установки](https://github.com/SHMAX-Project/SHMAX/issues/new?template=installation.yml); укажите способ установки и этап, на котором она остановилась.
-- **Нужна функция?** Опишите реальный сценарий через [предложение](https://github.com/SHMAX-Project/SHMAX/issues/new?template=feature.yml). Для маршрутизатора полезны примеры связей аккаунтов, групп и требуемых прав.
+- **Нужна функция?** Опишите реальный сценарий через [предложение](https://github.com/SHMAX-Project/SHMAX/issues/new?template=feature.yml). Укажите, какой чат MAX нужно связать с какой группой Telegram и кто должен отвечать.
 - **Есть ARM-сервер?** Помогите проверить свою платформу: модель, ОС, архитектура, установка, подключение и доставка тестовых сообщений. Разделяйте успешную сборку и проверку реальной работы.
 - **Хотите изменить код или документацию?** Для крупного изменения сначала согласуйте подход в Issue, затем откройте PR с описанием результата и проверок. Небольшие исправления документации можно присылать сразу.
 
@@ -33,8 +31,7 @@ vulnerability reports. Never post credentials, session files or real message dat
 ## Prerequisites
 
 - Python ≥ 3.12 (backend)
-- Node 20+ (frontend; local install is fine — there is no system
-  Node dependency)
+- Node 20+ for the frontend. A local installation works.
 - bash (installer/boot tests), no Docker required for tests
 
 ## Setup

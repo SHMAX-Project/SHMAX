@@ -1,4 +1,6 @@
-# Groups and administrator overview (v0.2.0)
+# Separate team conversations and administrator access
+
+[Русский](../ru/multi-group.md) · [All guides](README.md)
 
 Use separate private Telegram forum groups for separate teams. Pair the same
 bot with each group; existing groups remain connected. In group settings choose

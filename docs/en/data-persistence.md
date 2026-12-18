@@ -1,28 +1,19 @@
-# Data / filesystem map
+# Where SHMAX stores your data
 
-## THE APPLICATION IS DISPOSABLE. USER DATA IS PERSISTENT.
+[Русский](../ru/data-persistence.md) · [All guides](README.md)
 
-```
-/opt/shmax          deployment; compose.yaml + .env preserved by the updater
-/var/lib/shmax      persistent root (never delete casually)
-├── db/shmax.db     SQLite + Alembic
-├── secrets/        SecretStore AES-256-GCM, master key 0600
-├── sessions/max/   MAX session
-├── sessions/telegram/  compatibility directory; Bot API has no session file
-                       # member-sync session is memory-only
-├── state/          watchdogs, telegram_auto, setup_secret
-├── backups/        *.shmax archives (0600)
-└── cache/          disposable
-/run/shmax/hostd.sock  hostd unix socket (0660, group shmax)
-```
+Keep `/var/lib/shmax` mounted when you replace the container. It holds the database, settings and MAX session. Losing `secrets/` makes stored secrets unreadable. Losing `sessions/` means signing in to MAX again.
 
-Cache is disposable. Recreate the container while preserving the data mount.
-Replace application files while preserving operator compose.yaml and .env; do
-not delete /opt/shmax wholesale without saving them. The updater preserves both.
-Never casually delete:
-/var/lib/shmax, secrets/, sessions/. Survives container recreation:
-everything under /var/lib/shmax. Backups contain: DB snapshot,
-SecretStore (still encrypted) **and its master key**, state, sessions, Xray cached node —
-NOT cache/logs/tmp/symlinks-outside-root.
+| Path | Contents |
+| --- | --- |
+| `/opt/shmax` | Application files, `install.sh`, `boot/shmax-boot.sh`, `compose.yaml` and `.env`. Updates preserve the last two files |
+| `/var/lib/shmax/db/shmax.db` | SQLite database with Alembic migrations |
+| `/var/lib/shmax/secrets/` | AES-256-GCM SecretStore and its master key with mode `0600` |
+| `/var/lib/shmax/sessions/max/` | PyMax session |
+| `/var/lib/shmax/sessions/telegram/` | Compatibility directory. The Bot API has no session file. Member sync keeps its session in memory |
+| `/var/lib/shmax/state/` | Watchdog state, Telegram connection choice, setup state and event journal |
+| `/var/lib/shmax/backups/` | Local archives with mode `0600` |
+| `/var/lib/shmax/cache/` | Temporary files |
+| `/run/shmax/hostd.sock` | Host service socket with mode `0660` for the `shmax` group |
 
-Normal archives are not encrypted as a whole: see [backup protection](backups.md).
+Backups include the database snapshot, state, sessions, cached Xray node and SecretStore **with its master key**. They exclude the general cache, logs, temporary files and backups themselves. Links outside the data directory are rejected. Local archives can be unencrypted. Use a [password-encrypted export](backups.md) to move servers.
