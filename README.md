@@ -127,6 +127,8 @@ flowchart LR
 
 В обращении укажите версию, направление передачи и время ошибки. Уберите токены, файлы сеансов и переписку.
 
+Если с SHMAX вам стало проще вести переписку, буду рад звезде на GitHub.
+
 SHMAX разрабатывается независимо от MAX и Telegram. [AGPL-3.0-or-later](LICENSE) · [Сторонние лицензии](THIRD_PARTY_NOTICES.md) · [Название и символика](TRADEMARKS.md).
 
 Проект [Viacheslav Fomenko](https://github.com/viacheslav-fomenko). [Другие проекты для своей инфраструктуры](https://github.com/viacheslav-fomenko#choose-a-project).

@@ -127,6 +127,8 @@ The v0.2.1 checks covered a signed Debian 13 amd64 upgrade, data preservation, f
 
 Include your version, the direction of delivery and the time of the error. Keep tokens, session files and private messages out of reports.
 
+If SHMAX makes it easier to keep up with messages, I’d appreciate a star on GitHub.
+
 SHMAX is an independent project, unaffiliated with the companies operating MAX or Telegram. [AGPL-3.0-or-later](LICENSE) · [Third-party licenses](THIRD_PARTY_NOTICES.md) · [Name and branding](TRADEMARKS.md).
 
 Maintained by [Viacheslav Fomenko](https://github.com/viacheslav-fomenko). [More self-hosted projects](https://github.com/viacheslav-fomenko#choose-a-project).
