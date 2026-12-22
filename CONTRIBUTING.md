@@ -31,7 +31,7 @@ vulnerability reports. Never post credentials, session files or real message dat
 ## Prerequisites
 
 - Python ≥ 3.12 (backend)
-- Node 20+ for the frontend. A local installation works.
+- Use Node.js 22.12 or later in the 22.x line for the frontend, as in CI. Node.js 24 also works.
 - bash (installer/boot tests), no Docker required for tests
 
 ## Setup

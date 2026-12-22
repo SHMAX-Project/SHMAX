@@ -2,11 +2,15 @@
 
 [English](../en/development.md) · [Все инструкции](README.md)
 
+Для сервера нужен Python 3.12 или новее. Для интерфейса подойдёт Node.js 22.x от 22.12 или 24.x.
+
 ```bash
 cd backend && python3.12 -m venv .venv
 .venv/bin/pip install -e '.[dev]'
 cd ../frontend && npm ci
 ```
+
+В одном терминале из каталога `backend` запустите `.venv/bin/python -m uvicorn shmax.main:app --host 127.0.0.1 --port 8765`. Во втором из каталога `frontend` выполните `npm run dev`. Откройте `http://127.0.0.1:5173`.
 
 - Структура: `backend/shmax/**` (API, bridge, xray, update, host,
   backup), `frontend/src/**`, `deploy/**`.

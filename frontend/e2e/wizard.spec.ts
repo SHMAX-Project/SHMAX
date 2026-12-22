@@ -94,12 +94,26 @@ test.describe('SHMAX full wizard flow', () => {
     await page.waitForURL(/\/max\/settings$/);
     await expect(page.locator('.wizard-steps')).toHaveCount(0);
     await page.getByTestId('max-phone-input').fill('+79991234567');
-    page.once('dialog', dialog => dialog.dismiss());
-    await page.locator('a.brand:visible').first().click();
+    // Navigation can dispatch the confirmation after click() resolves.
+    // Finish handling it before registering the next dialog listener.
+    await Promise.all([
+      page.waitForEvent('dialog', { timeout: 10_000 }).then(async dialog => {
+        await dialog.dismiss();
+        expect(dialog.type()).toBe('confirm');
+        expect(dialog.message()).toContain('несохранённые изменения');
+      }),
+      page.locator('a.brand:visible').first().click(),
+    ]);
     await expect(page).toHaveURL(/\/max\/settings$/);
     await expect(page.getByTestId('max-phone-input')).toHaveValue('+79991234567');
-    page.once('dialog', dialog => dialog.accept());
-    await page.getByRole('button', { name: 'Отмена / Назад' }).click();
+    await Promise.all([
+      page.waitForEvent('dialog', { timeout: 10_000 }).then(async dialog => {
+        await dialog.accept();
+        expect(dialog.type()).toBe('confirm');
+        expect(dialog.message()).toContain('несохранённые изменения');
+      }),
+      page.getByRole('button', { name: 'Отмена / Назад' }).click(),
+    ]);
     await page.waitForURL(/\/max$/);
     await page.locator('a.brand:visible').first().click();
     await page.waitForURL(/\/dashboard$/);
