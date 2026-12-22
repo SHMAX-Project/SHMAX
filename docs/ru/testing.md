@@ -2,19 +2,21 @@
 
 [English](../en/testing.md) · [Все инструкции](README.md)
 
-Для [SHMAX v0.2.1](https://github.com/SHMAX-Project/SHMAX/releases/tag/v0.2.1) результаты тестов и проверки подписанных архивов собраны в [отчёте выпуска](https://github.com/SHMAX-Project/SHMAX/releases/download/v0.2.1/validation.json).
+## Как проверяли [SHMAX v0.2.2](https://github.com/SHMAX-Project/SHMAX/releases/tag/v0.2.2)
 
-В этом выпуске прошли 1067 тестов серверной части и 59 тестов интерфейса. На Debian 13 amd64 проверены обновление с v0.2.0, сохранность данных и откат при принудительном отказе. Браузерная проверка охватила главную и журнал на широком и узком экранах.
+На тестовой Debian 13 с архитектурой amd64 установили подписанный архив поверх v0.2.1. При первом запуске намеренно вызвали отказ. SHMAX вернул прежний образ и данные из резервной копии. При второй попытке обновление прошло штатно. После обеих попыток сверили записи в базе, настройки, сеансы и права на файлы.
 
-- Backend: `cd backend && .venv/bin/python -m pytest` в одном процессе. Внешние границы контролируются: MAX test-fake, локальный Bot API, инъекция GitHub HTTP, tmp_path.
-- Frontend: `cd frontend && npm run test:unit && npm run build` (включает TypeScript).
-- Playwright: `npm run test:e2e`, последовательно desktop-1440x900 / mobile-375x812 с настоящим backend/SPA и синтетическими внешними сервисами.
-- Команда `python scripts/benchmark-journal.py --output measurements.json` измеряет объём хранилища и памяти, скорость поиска и очистки на 100 000 тестовых событий. Синтетические результаты не являются обещанием скорости реальных MAX/Telegram.
-- Debian 13 amd64: реальный production Dockerfile/Xray binary, signed clean bootstrap, upgrade от опубликованной версии, forced readiness failure и холодный rollback, сохранность persistent data и журнала после restart. Session fixtures синтетические; не используйте production credentials.
+В [GitHub Actions](https://github.com/SHMAX-Project/SHMAX/actions/runs/51180428807) прошли 1 068 серверных тестов, ещё 10 требуют отдельного окружения. Для панели прошли 59 тестов и 30 сценариев в Chromium на широком и узком экранах. Семь проверок конфигурации Xray выполнили отдельно на Debian.
 
-Для v0.1.2: 1002 backend passed, 9 local skips; 51 frontend passed; 26 browser passed. Дополнительно Debian: 38 recovery/journal/queue/TG и 5 real-Xray tests passed. На macOS пропустили один тест systemd, три проверки интерфейса и пять тестов Xray. Их выполнили отдельно в Debian и Playwright.
+В дополнительном тесте первого входа осталась ссылка на форму администратора. Теперь форма открывается сразу. После исправления теста проверили оба адреса, `/setup` и `/setup/admin`, на том же архиве. Все три проверки страниц прошли. Подробности есть в [отчёте выпуска](https://github.com/SHMAX-Project/SHMAX/releases/download/v0.2.2/validation.json).
 
-Закреплены MAX listener generations/cleanup/no-SMS recovery, Xray switch/rollback, один Telegram poller, journal privacy/retention/aggregation/disk failure, постоянные delivery errors, albums/checkpoints/replies/ACL, signed updates и wheel VERSION.
+## Как повторить проверки
 
-[Заметки v0.1.2](../../release/v0.1.2/RELEASE_NOTES.ru.md).
-[Историческая проверка v0.2.0](../../release/v0.2.0/VALIDATION.md).
+Сначала подготовьте [окружение разработки](development.md). Команды ниже запускайте из корня проекта в отдельных терминалах.
+
+- Для серверной части выполните `cd backend && .venv/bin/python -m pytest`. Запускайте тесты в одном процессе.
+- Для интерфейса выполните `cd frontend && npm run test:unit && npm run build`.
+- После сборки выполните `cd frontend && npm run test:e2e`. Тесты запускают настоящий сервер SHMAX и подменяют подключения к MAX и Telegram. Действующие учётные записи не нужны.
+- Для проверки журнала выполните `python scripts/benchmark-journal.py --output measurements.json`. Скрипт создаёт 100 000 тестовых событий и измеряет размер базы, расход памяти и время запросов.
+
+При обновлении рабочего сервера отдельно проверьте, что сообщения доходят в обе стороны. См. [инструкцию по обновлению](updates.md).
