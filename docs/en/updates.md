@@ -4,6 +4,8 @@
 
 Make a [full backup](backups.md) and keep it off the server. Allow for a brief pause in messaging. The upgrade won’t resend messages that failed earlier.
 
+The update from v0.2.1 to [v0.2.2](../../release/v0.2.2/RELEASE_NOTES.en.md) replaces the dashboard bundle and keeps the existing database schema. Reload any open SHMAX tabs after upgrading.
+
 ## Updating from the command line
 
 ```bash

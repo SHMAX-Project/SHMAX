@@ -156,7 +156,7 @@ Expired MAX sessions, invalid Telegram tokens and unavailable networks remain on
 ## Release process
 
 Debian 13 amd64: owner-confirmed live acceptance. ARMv7/ODROID-XU4: experimental; physical acceptance incomplete.
-The current stable release is [v0.2.1](https://github.com/SHMAX-Project/SHMAX/releases/latest). See [release notes](../release/v0.2.1/RELEASE_NOTES.en.md), [release process](en/release-process.md) and [event journal](en/event-journal.md). Publication and production deployment require explicit owner authorization.
+The current stable release is [v0.2.2](https://github.com/SHMAX-Project/SHMAX/releases/latest). See [release notes](../release/v0.2.2/RELEASE_NOTES.en.md), [release process](en/release-process.md) and [event journal](en/event-journal.md). Publication and production deployment require explicit owner authorization.
 
 ## Groups and networks in v0.2.0
 

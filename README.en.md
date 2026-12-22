@@ -7,7 +7,7 @@
 <p align="center"><strong>Reply to MAX messages from Telegram topics</strong><br>Connect one MAX account on your own server. Give each team a private Telegram group.</p>
 
 <p align="center">
-<a href="https://github.com/SHMAX-Project/SHMAX/releases/tag/v0.2.1"><img src="https://img.shields.io/badge/release-v0.2.1-2563eb" alt="Stable release v0.2.1"></a>
+<a href="https://github.com/SHMAX-Project/SHMAX/releases/tag/v0.2.2"><img src="https://img.shields.io/badge/release-v0.2.2-2563eb" alt="Stable release v0.2.2"></a>
 <a href="https://github.com/SHMAX-Project/SHMAX/actions/workflows/ci.yml"><img src="https://github.com/SHMAX-Project/SHMAX/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
 <a href="docs/en/installation.md"><img src="https://img.shields.io/badge/Debian_13-amd64-A81D33" alt="Debian 13 · amd64"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0%2B-059669" alt="AGPL-3.0-or-later"></a>
@@ -47,7 +47,7 @@ The [installer](install.sh) downloads the stable release, verifies its signature
 2. In the [wizard](docs/en/first-setup.md), sign in to MAX, save your bot token and request a pairing code. Send `/shmax_connect CODE` in the group’s **General** topic, replacing `CODE` with the value from the dashboard.
 3. Choose one MAX chat. Under **Users**, select the group and approve one person to reply.
 
-[Installation guide](docs/en/installation.md) · [Verify the archive manually](docs/en/installation.md#manual-archive-installation) · [What changed in v0.2.1](release/v0.2.1/RELEASE_NOTES.en.md) · [Changelog](CHANGELOG.md)
+[Installation guide](docs/en/installation.md) · [Verify the archive manually](docs/en/installation.md#manual-archive-installation) · [What changed in v0.2.2](release/v0.2.2/RELEASE_NOTES.en.md) · [Changelog](CHANGELOG.md)
 
 ### Your first working conversation
 
@@ -115,7 +115,7 @@ flowchart LR
     WEB["Dashboard: network, routing, access"] --> CORE
 ```
 
-The v0.2.1 checks covered a signed Debian 13 amd64 upgrade, data preservation, forced rollback on an isolated system and recovery of the update journal entry after restart. CI checked the code, build and documentation.
+Version 0.2.2 updates the navigation and translation libraries in the dashboard. Message routing and the database schema are unchanged. Reload any open SHMAX tabs after upgrading.
 
 [Release validation](docs/en/testing.md) · [Architecture](docs/en/architecture.md) · [Groups and permissions](docs/en/multi-group.md)
 

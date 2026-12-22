@@ -18,7 +18,7 @@ checks archive and file integrity, then runs the full installer. Missing Docker
 Engine, Compose v2 and dependencies are installed from official APT repositories.
 The installer does not reconfigure SSH or disable the firewall.
 
-Stable release [v0.2.1](https://github.com/SHMAX-Project/SHMAX/releases/tag/v0.2.1) is available.
+Stable release [v0.2.2](https://github.com/SHMAX-Project/SHMAX/releases/tag/v0.2.2) is available.
 Drafts and prereleases are rejected.
 
 After successful health checks, open the printed web address and setup link in your
@@ -27,7 +27,7 @@ settings, keys and sessions. Confirm the update in your terminal. If a previous 
 
 ## Manual archive installation
 
-To inspect the files first, download four files into an empty directory from [release v0.2.1](https://github.com/SHMAX-Project/SHMAX/releases/tag/v0.2.1). You need the full `shmax-v0.2.1.tar.gz` package, `SHA256SUMS`, `SHA256SUMS.sig` and `release-public.pem`. The source archive omits the built `frontend/dist`. Even a manual installation needs network access to build the container.
+To inspect the files first, download four files into an empty directory from [release v0.2.2](https://github.com/SHMAX-Project/SHMAX/releases/tag/v0.2.2). You need the full `shmax-v0.2.2.tar.gz` package, `SHA256SUMS`, `SHA256SUMS.sig` and `release-public.pem`. The source archive omits the built `frontend/dist`. Even a manual installation needs network access to build the container.
 
 Check the key file’s SHA-256 against a trusted copy. The expected value for this release is `35cd7ddcf79cc3d66a1698e9be32d5d042815b9dacae08b6a088a9c03adbd4ac`. [Repository key](../../deploy/bootstrap/release-public.pem).
 
@@ -39,16 +39,16 @@ If the digest matches, verify the signature and the entry for this exact archive
 
 ```bash
 openssl dgst -sha256 -verify release-public.pem -signature SHA256SUMS.sig SHA256SUMS &&
-  grep -F '  shmax-v0.2.1.tar.gz' SHA256SUMS | sha256sum -c -
+  grep -F '  shmax-v0.2.2.tar.gz' SHA256SUMS | sha256sum -c -
 ```
 
-Continue only after both `Verified OK` and `shmax-v0.2.1.tar.gz: OK`. Stop on any error.
+Continue only after both `Verified OK` and `shmax-v0.2.2.tar.gz: OK`. Stop on any error.
 
 ```bash
-tar -xzf shmax-v0.2.1.tar.gz && cd shmax-v0.2.1
+tar -xzf shmax-v0.2.2.tar.gz && cd shmax-v0.2.2
 ```
 
-Review `deploy/installer/install.sh` and run it from the `shmax-v0.2.1` directory.
+Review `deploy/installer/install.sh` and run it from the `shmax-v0.2.2` directory.
 
 ```bash
 sudo bash deploy/installer/install.sh --mode install

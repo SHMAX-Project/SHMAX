@@ -17,7 +17,7 @@ curl -fsSL https://raw.githubusercontent.com/SHMAX-Project/SHMAX/main/install.sh
 полный установщик. Docker Engine, Compose v2 и необходимые зависимости ставятся
 автоматически через официальные APT-репозитории. Настройки межсетевого экрана и SSH остаются прежними.
 
-Доступен стабильный выпуск [v0.2.1](https://github.com/SHMAX-Project/SHMAX/releases/tag/v0.2.1).
+Доступен стабильный выпуск [v0.2.2](https://github.com/SHMAX-Project/SHMAX/releases/tag/v0.2.2).
 Загрузчик пропускает черновики и предварительные версии.
 
 После проверки работоспособности установщик выведет адрес панели и ссылку мастера
@@ -28,7 +28,7 @@ curl -fsSL https://raw.githubusercontent.com/SHMAX-Project/SHMAX/main/install.sh
 
 ## Ручная установка из архива
 
-Если хотите сначала изучить файлы, скачайте в пустой каталог четыре файла со [страницы выпуска](https://github.com/SHMAX-Project/SHMAX/releases/tag/v0.2.1). Нужны полный архив `shmax-v0.2.1.tar.gz`, список `SHA256SUMS`, его подпись `SHA256SUMS.sig` и открытый ключ `release-public.pem`. В архиве исходников нет собранного `frontend/dist`. Для сборки контейнера даже при ручной установке понадобится сеть.
+Если хотите сначала изучить файлы, скачайте в пустой каталог четыре файла со [страницы выпуска](https://github.com/SHMAX-Project/SHMAX/releases/tag/v0.2.2). Нужны полный архив `shmax-v0.2.2.tar.gz`, список `SHA256SUMS`, его подпись `SHA256SUMS.sig` и открытый ключ `release-public.pem`. В архиве исходников нет собранного `frontend/dist`. Для сборки контейнера даже при ручной установке понадобится сеть.
 
 Сверьте SHA-256 файла ключа с доверенной копией. Для этого выпуска ожидается `35cd7ddcf79cc3d66a1698e9be32d5d042815b9dacae08b6a088a9c03adbd4ac`. [Ключ в репозитории](../../deploy/bootstrap/release-public.pem).
 
@@ -40,16 +40,16 @@ sha256sum release-public.pem
 
 ```bash
 openssl dgst -sha256 -verify release-public.pem -signature SHA256SUMS.sig SHA256SUMS &&
-  grep -F '  shmax-v0.2.1.tar.gz' SHA256SUMS | sha256sum -c -
+  grep -F '  shmax-v0.2.2.tar.gz' SHA256SUMS | sha256sum -c -
 ```
 
-Продолжайте только после `Verified OK` и `shmax-v0.2.1.tar.gz: OK`. При ошибке остановитесь.
+Продолжайте только после `Verified OK` и `shmax-v0.2.2.tar.gz: OK`. При ошибке остановитесь.
 
 ```bash
-tar -xzf shmax-v0.2.1.tar.gz && cd shmax-v0.2.1
+tar -xzf shmax-v0.2.2.tar.gz && cd shmax-v0.2.2
 ```
 
-Проверьте содержимое `deploy/installer/install.sh` и запустите его из каталога `shmax-v0.2.1`.
+Проверьте содержимое `deploy/installer/install.sh` и запустите его из каталога `shmax-v0.2.2`.
 
 ```bash
 sudo bash deploy/installer/install.sh --mode install

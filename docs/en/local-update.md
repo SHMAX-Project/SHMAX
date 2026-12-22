@@ -2,18 +2,18 @@
 
 [Русский](../ru/local-update.md) · [All guides](README.md)
 
-Download the full `shmax-v0.2.1.tar.gz` package and [verify the signature and checksum](installation.md#manual-archive-installation). The internal file list detects changes inside the archive. Check the release signature before trusting the download. Keep a separate [backup](backups.md).
+Download the full `shmax-v0.2.2.tar.gz` package and [verify the signature and checksum](installation.md#manual-archive-installation). The internal file list detects changes inside the archive. Check the release signature before trusting the download. Keep a separate [backup](backups.md).
 
 Replace the sample path with the absolute path to the archive.
 
 ```bash
-sudo shmax update /path/to/shmax-v0.2.1.tar.gz
+sudo shmax update /path/to/shmax-v0.2.2.tar.gz
 ```
 
 If your old CLI only accepts `update check` and `update apply`, use the verified standalone `shmax` executable from the same release instead. It uses the system Python installation. Run only one of these commands.
 
 ```bash
-sudo /path/to/shmax update /path/to/shmax-v0.2.1.tar.gz
+sudo /path/to/shmax update /path/to/shmax-v0.2.2.tar.gz
 ```
 
 Once the upgrade succeeds, use the regular `sudo shmax update` command. The existing host runtime still handles other commands.

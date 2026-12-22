@@ -1,6 +1,6 @@
 # SHMAX guide
 
-[Русский](../ru/README.md) · [Project overview](../../README.en.md) · [What changed in v0.2.1](../../release/v0.2.1/RELEASE_NOTES.en.md)
+[Русский](../ru/README.md) · [Project overview](../../README.en.md) · [What changed in v0.2.2](../../release/v0.2.2/RELEASE_NOTES.en.md)
 
 Start with one MAX chat, one private Telegram group and one person allowed to reply. [Test a conversation](quick-start.md) before adding the rest of the team.
 

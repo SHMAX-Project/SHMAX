@@ -110,7 +110,7 @@ manifest = {
 }
 (out / "release-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 (out / "SHA256SUMS").write_text("".join(f"{a['sha256']}  {a['name']}\n" for a in artifacts) + hashlib.sha256((out / "shmax").read_bytes()).hexdigest() + "  shmax\n")
-info = {"source_head": head, "source_date_epoch": epoch, "build_date_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(), "artifacts": artifacts, "dependencies": {"python": ">=3.12", "node": ">=20", "frontend_lock": "frontend/package-lock.json", "backend_lock": "backend/requirements.lock", "installation": "Debian 13 amd64, Docker, systemd"}}
+info = {"source_head": head, "source_date_epoch": epoch, "build_date_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(), "artifacts": artifacts, "dependencies": {"python": ">=3.12", "node": "^20.19.0 || ^22.12.0 || >=24.0.0", "frontend_lock": "frontend/package-lock.json", "backend_lock": "backend/requirements.lock", "installation": "Debian 13 amd64, Docker, systemd"}}
 info["bootstrap_launcher"] = {"name": "shmax", "sha256": hashlib.sha256((out / "shmax").read_bytes()).hexdigest()}
 info["toolchain"] = {"python": sys.version.split()[0], "node": subprocess.check_output(["node", "--version"], text=True).strip(), "npm": subprocess.check_output(["npm", "--version"], text=True).strip()}
 (out / "build-info.json").write_text(json.dumps(info, indent=2) + "\n")

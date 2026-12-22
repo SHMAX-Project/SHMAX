@@ -23,7 +23,7 @@ variable "SHMAX_IMAGE" {
 }
 
 variable "SHMAX_VERSION" {
-  default = "0.2.1"
+  default = "0.2.2"
 }
 
 variable "PLATFORMS_AMD64" {

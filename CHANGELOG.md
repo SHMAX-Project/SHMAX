@@ -3,6 +3,14 @@
 All notable changes to SHMAX are documented here.
 Format: Keep a Changelog; versioning: SemVer.
 
+## 0.2.2
+
+- Updated React Router to 7.18.8 and i18next to 26.7.2 in the dashboard.
+- Updated the frontend build and test dependencies. The browser test now waits for each unsaved-changes prompt before starting the next navigation.
+- Corrected the local development port and the Node.js requirements in both languages.
+
+No database migration is required.
+
 ## 0.2.1
 
 ### Fixed

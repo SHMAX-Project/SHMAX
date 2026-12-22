@@ -7,7 +7,7 @@
 <p align="center"><strong>Отвечайте на сообщения из MAX в темах Telegram</strong><br>Один аккаунт MAX на вашем сервере. Отдельная группа для каждой команды.</p>
 
 <p align="center">
-<a href="https://github.com/SHMAX-Project/SHMAX/releases/tag/v0.2.1"><img src="https://img.shields.io/badge/release-v0.2.1-2563eb" alt="Стабильный выпуск v0.2.1"></a>
+<a href="https://github.com/SHMAX-Project/SHMAX/releases/tag/v0.2.2"><img src="https://img.shields.io/badge/release-v0.2.2-2563eb" alt="Стабильный выпуск v0.2.2"></a>
 <a href="https://github.com/SHMAX-Project/SHMAX/actions/workflows/ci.yml"><img src="https://github.com/SHMAX-Project/SHMAX/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
 <a href="docs/ru/installation.md"><img src="https://img.shields.io/badge/Debian_13-amd64-A81D33" alt="Debian 13 · amd64"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0%2B-059669" alt="AGPL-3.0-or-later"></a>
@@ -47,7 +47,7 @@ curl -fsSL https://raw.githubusercontent.com/SHMAX-Project/SHMAX/main/install.sh
 2. В [мастере](docs/ru/first-setup.md) войдите в MAX, сохраните токен бота и получите код подключения. Отправьте `/shmax_connect КОД` в теме **General** вашей группы, подставив код из панели.
 3. Выберите один чат MAX и в разделе **Пользователи** разрешите одному участнику отвечать от имени этой группы.
 
-[Подробная установка](docs/ru/installation.md) · [Проверка архива вручную](docs/ru/installation.md#ручная-установка-из-архива) · [Что изменилось в v0.2.1](release/v0.2.1/RELEASE_NOTES.ru.md) · [История версий](CHANGELOG.md)
+[Подробная установка](docs/ru/installation.md) · [Проверка архива вручную](docs/ru/installation.md#ручная-установка-из-архива) · [Что изменилось в v0.2.2](release/v0.2.2/RELEASE_NOTES.ru.md) · [История версий](CHANGELOG.md)
 
 ### Первый работающий разговор
 
@@ -115,7 +115,7 @@ flowchart LR
     WEB["Веб-панель: сеть, привязки, доступ"] --> CORE
 ```
 
-Для v0.2.1 проверены подписанное обновление Debian 13 amd64, сохранность данных, принудительный откат на отдельном стенде и восстановление записи об обновлении после перезапуска. CI проверил код, сборку и документацию.
+В v0.2.2 обновлены библиотеки навигации и перевода панели. Правила пересылки и схема базы не изменились. После установки обновите открытые вкладки SHMAX.
 
 [Как проверяли выпуск](docs/ru/testing.md) · [Архитектура](docs/ru/architecture.md) · [Группы и права](docs/ru/multi-group.md)
 
