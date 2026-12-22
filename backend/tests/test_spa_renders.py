@@ -1,15 +1,8 @@
-"""Regression test: the SHMAX SPA must render visible UI text
-when the owner opens ``/setup?t=...`` (or any other SPA route).
+"""Open the installed dashboard in Chromium and check the owner form.
 
-This is the BLOCKER-22 / live-deploy regression: HTTP 200 is
-not enough. The page must contain real visible React content
-that the operator can interact with.
-
-We use Playwright (system Python on this Mac) to drive a
-real Chromium headless shell against the running container
-on the VM (or any URL passed via ``SHMAX_SPA_URL``). The
-test is skipped when the URL is unreachable so it does not
-break a regular ``pytest`` run on a developer machine.
+Use a fresh test instance with no administrator. Set SHMAX_SPA_URL to
+enable the browser checks. The setup checks also need a one-time token
+or access to the local setup secret. They leave the account uncreated.
 
 Usage::
 
@@ -29,14 +22,6 @@ import pytest
 
 PLAYWRIGHT_URL = os.environ.get("SHMAX_SPA_URL")
 SETUP_TOKEN = os.environ.get("SHMAX_SETUP_TOKEN")
-
-
-def _has_playwright() -> bool:
-    try:
-        from playwright.async_api import async_playwright  # noqa: F401
-    except Exception:
-        return False
-    return True
 
 
 pytestmark = pytest.mark.skipif(
@@ -83,16 +68,13 @@ def _resolve_token() -> str:
 
 @pytest.mark.asyncio
 async def test_setup_page_renders_visible_content():
-    from playwright.async_api import async_playwright
-
-    if not _has_playwright():
-        pytest.skip("playwright not installed")
+    playwright = pytest.importorskip("playwright.async_api")
     setup_token = _resolve_token()
     url = f"{PLAYWRIGHT_URL.rstrip('/')}/setup?t={setup_token}"
     console_errors: list[str] = []
     network_failures: list[str] = []
 
-    async with async_playwright() as p:
+    async with playwright.async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
         try:
             context = await browser.new_context()
@@ -158,33 +140,28 @@ async def test_setup_page_renders_visible_content():
 
 
 @pytest.mark.asyncio
-async def test_navigation_to_admin_step():
-    from playwright.async_api import async_playwright
-
-    if not _has_playwright():
-        pytest.skip("playwright not installed")
+async def test_admin_form_on_setup_and_direct_link():
+    playwright = pytest.importorskip("playwright.async_api")
     setup_token = _resolve_token()
-    url = f"{PLAYWRIGHT_URL.rstrip('/')}/setup?t={setup_token}"
+    base = PLAYWRIGHT_URL.rstrip("/")
 
-    async with async_playwright() as p:
+    async with playwright.async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
         try:
             context = await browser.new_context()
             page = await context.new_page()
             try:
-                await page.goto(url, wait_until="networkidle", timeout=15_000)
-                await page.wait_for_timeout(500)
-                target = page.locator("a[href='/setup/admin']").first
-                await target.wait_for(state="visible", timeout=5_000)
-                await target.click()
-                await page.wait_for_timeout(500)
-                await page.wait_for_selector(
-                    "input[type='password']", timeout=5_000
-                )
-                count = await page.locator("input[type='password']").count()
-                assert count >= 1, (
-                    "admin form did not render a password input"
-                )
+                # The wizard starts on the owner form. The original direct
+                # link must still work without creating an account.
+                for path in ("/setup", "/setup/admin"):
+                    await page.goto(f"{base}{path}?t={setup_token}", timeout=15_000)
+                    form = page.locator('form:has(input[autocomplete="username"])')
+                    await playwright.expect(form.locator('input[autocomplete="username"]')).to_be_editable()
+                    passwords = form.locator('input[type="password"][autocomplete="new-password"]')
+                    await playwright.expect(passwords).to_have_count(2)
+                    for index in range(2):
+                        await playwright.expect(passwords.nth(index)).to_be_editable()
+                    await playwright.expect(form.get_by_role("button")).to_be_enabled()
             finally:
                 await context.close()
         finally:
@@ -197,13 +174,10 @@ async def test_dashboard_route_loads():
 
     The Dashboard is the operator's first page after the setup
     wizard — it must not be a black screen either."""
-    from playwright.async_api import async_playwright
-
-    if not _has_playwright():
-        pytest.skip("playwright not installed")
+    playwright = pytest.importorskip("playwright.async_api")
     url = f"{PLAYWRIGHT_URL.rstrip('/')}/"
 
-    async with async_playwright() as p:
+    async with playwright.async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
         try:
             context = await browser.new_context()
