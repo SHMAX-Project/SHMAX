@@ -26,9 +26,12 @@ shell), shmax-boot.service, installer.
 
 ## Filesystem
 
-/opt/shmax deployment (compose.yaml + .env preserved by updates);
-/var/lib/shmax persistent data (db/, secrets/ AES-256-GCM,
-sessions/, state/, backups/ 0600, cache/); /run/shmax/hostd.sock.
+- `/opt/shmax` contains `compose.yaml` and `.env`. An update preserves the
+  bind address, port and operator settings while changing the container image
+  and recording the deployment ID.
+- `/var/lib/shmax` holds the database, secrets (AES-256-GCM), sessions,
+  state, backups (mode `0600`) and cache.
+- `shmax-hostd` listens on `/run/shmax/hostd.sock`.
 
 ## Facts
 
@@ -38,12 +41,30 @@ sessions/, state/, backups/ 0600, cache/); /run/shmax/hostd.sock.
 - First bot getMe uses the saved network (non-polling); the
   listener starts at the pairing stage; pair-code requires a live
   poller; exactly one poller.
-- Updates: GitHub Releases only; stable/beta; SemVer; SHA256 from
-  release-manifest.json/SHA256SUMS; manual install via hostd with
-  automatic rollback; /var/lib/shmax never replaced. No git pull
-  in production.
 - Health: /health/live and /health/ready are container-internal;
   host availability needs `docker port` + host curl.
+
+## Updates and rollback
+
+Before [updating](en/updates.md), make a [backup](en/backups.md) and keep it
+off the server. Choose one method.
+
+- In the dashboard, check the channel (`stable` or `beta`) and the available version.
+  Select **Update** and confirm.
+  The dashboard sends the request to `shmax-hostd`.
+- On the server, run `sudo shmax update`. It downloads the latest stable
+  release from GitHub and verifies the signature on the checksum list and the archive’s SHA-256.
+- To [update from a file](en/local-update.md), first
+  [verify the signature and SHA-256](en/installation.md#manual-archive-installation)
+  for the full package. Run `sudo shmax update /path/to/shmax-v0.2.2.tar.gz`
+  with your actual path. For a local file, the command checks the contents
+  against the inventory inside the archive.
+
+SHMAX builds the image, then stops the application to make and verify a cold backup.
+If the new version fails to start, SHMAX tries to restore the previous image
+and replace the data in `/var/lib/shmax` with that backup.
+Check the [rollback result](en/recovery.md) in `/var/backups/shmax/update-<id>`.
+Once the application starts, check the version and test messaging in both directions.
 
 ## SAFE DIAGNOSTIC COMMANDS
 
@@ -85,6 +106,11 @@ web_port_default: 8787
 wizard_steps: [admin, max-network, max, telegram-network, telegram-bot,
                telegram-group, max-chats, users, test, finish]
 update_source: github-releases
+update_install: [dashboard, cli]
+dashboard_update_service: shmax-hostd
+channels: [stable, beta]
+cli_default_channel: stable
+cli_local_archive: true
 persistence_invariant: app-disposable-data-persistent
 ```
 
@@ -108,16 +134,23 @@ creation, bypassing steps 2–10. Hostd stages/migrates, stops/swaps/starts and 
 readiness, rolling back failures. Legacy in-process restore is blocked in production;
 use legacy CLI only offline after taking a safety copy.
 
-## Clean installation: hostd/boot
+## First installation and service startup
 
-Installation needs the full archive, not a standalone install.sh. Hostd is a Python
-daemon in separate `/opt/shmax-hostd` with a minimal hostd/CLI/update/backup venv,
-without Node. It listens on `/run/shmax/hostd.sock` itself (root:shmax 0660,
-directory 0750); container path is `/run/shmax/hostd/hostd.sock` through a read-only
-directory mount. No socket activation unit is needed. Boot has concrete ExecStart
-`/opt/shmax/boot/shmax-boot.sh`, depends on hostd and reads bind/port from `.env`.
-Unit verification and daemon/socket ownership/access checks are mandatory;
-critical failures must never end with an installer success banner.
+On a fresh Debian 13 amd64 server, run the [top-level `install.sh`](../install.sh) as root.
+It downloads and verifies the full stable release, then runs
+`deploy/installer/install.sh` from the archive. For a [manual installation](en/installation.md#manual-archive-installation),
+download and verify the full package yourself. The source archive omits the built dashboard.
+
+`shmax-hostd` uses its own Python environment in `/opt/shmax-hostd` and runs
+without Node.js. The service opens `/run/shmax/hostd.sock` itself
+(`root:shmax`, mode `0660`, directory mode `0750`). Inside the container,
+a read-only directory mount exposes the socket at `/run/shmax/hostd/hostd.sock`.
+
+At boot, `shmax-boot.service` waits for Docker and `shmax-hostd`, then starts
+`/opt/shmax/boot/shmax-boot.sh`. The script reads the bind address and port
+from `.env`. The installer checks both units with `systemd-analyze verify`,
+checks socket permissions and tests access as the container user. If any
+check fails, installation is incomplete.
 
 The local “Подпись в MAX” override uses only existing `telegram_users.nickname`. TG→MAX reads it from the database before Telegram display name/@username. One prefix covers text, replies, captions and fallback; MAX→TG remains unchanged. Administrative PATCH requires CSRF, trims/clears values and allows at most 64 Unicode characters without newlines or controls. Member sync never modifies nickname or ACL.
 

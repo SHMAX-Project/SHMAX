@@ -32,9 +32,9 @@ Telegram-супергруппах с форум-темами (один чат MA
 
 ## Файловая система
 
-- `/opt/shmax` — деплой (compose.yaml, .env — настройки
-  оператора). Заменяется обновлением (compose.yaml/.env
-  сохраняются).
+- В `/opt/shmax` лежат `compose.yaml` и `.env`. При обновлении SHMAX
+  сохраняет адрес, порт и настройки владельца, меняет образ контейнера
+  и записывает идентификатор установки.
 - `/var/lib/shmax` — ПОСТОЯННЫЕ данные: db/, secrets/ (AES-256-GCM),
   sessions/{max,telegram}/, state/, backups/ (0600), cache/.
 - `/run/shmax/hostd.sock` — hostd (0660, группа shmax).
@@ -63,10 +63,6 @@ Telegram группа (`/shmax_connect <КОД>`) → MAX чаты →
 - Первый getMe бота идёт через сохранённую сеть (без polling).
   Верификация токена НЕ включает слушатель; слушатель стартует на
   этапе пары и pair-code требует живой poller (ровно один).
-- Обновления: только GitHub Releases; каналы stable/beta; SemVer;
-  проверка SHA256 из release-manifest.json/SHA256SUMS; установка
-  ТОЛЬКО вручную через hostd; авто-откат при сбое; `/var/lib/shmax`
-  никогда не заменяется. `git pull` в продакшене — не поддерживается.
 - Копии: локальный архив 0600 может быть незашифрованным и содержит мастер-ключ.
   Portable v2 экспортируется/скачивается из UI одним обязательно зашифрованным
   .shmax. Пароль задаёт владелец, не запрашивайте его для диагностики.
@@ -74,6 +70,27 @@ Telegram группа (`/shmax_connect <КОД>`) → MAX чаты →
   шагов 2–10. Hostd останавливает контейнер, мигрирует staging, меняет каталоги,
   проверяет readiness и откатывает неудачу. Старый production API in-process
   restore заблокирован; legacy CLI используйте только offline со safety-копией.
+
+## Обновление и откат
+
+Перед [обновлением](ru/updates.md) сделайте [резервную копию](ru/backups.md)
+и сохраните её отдельно от сервера. Выберите один способ.
+
+- В панели проверьте канал (`stable` или `beta`) и доступную версию.
+  Нажмите «Обновить» и подтвердите установку.
+  Панель передаёт запрос службе `shmax-hostd`.
+- На сервере выполните `sudo shmax update`. Команда скачает последний
+  стабильный выпуск с GitHub и проверит подпись списка контрольных сумм и SHA-256 архива.
+- Для [обновления из файла](ru/local-update.md) сначала сами проверьте
+  [подпись и SHA-256 полного архива](ru/installation.md#ручная-установка-из-архива).
+  Затем выполните `sudo shmax update /path/to/shmax-v0.2.2.tar.gz`, заменив путь на свой.
+  Для локального файла команда проверяет содержимое по списку внутри архива.
+
+SHMAX собирает образ, затем останавливает приложение, создаёт и проверяет
+холодную копию данных. Если новая версия не запускается, SHMAX пытается вернуть
+прежний образ и заменить содержимое `/var/lib/shmax` данными из этой копии.
+Проверьте [результат отката](ru/recovery.md) в `/var/backups/shmax/update-<id>`.
+После запуска проверьте версию и доставку сообщений в обе стороны.
 
 ## Health-состояния
 
@@ -139,8 +156,11 @@ wizard_steps: [admin, max-network, max, telegram-network, telegram-bot,
 tg_transports: [direct, socks5, http, xray-subscription]
 max_transports: [direct, socks5, http, xray-subscription]
 update_source: github-releases
+update_install: [dashboard, cli]
+dashboard_update_service: shmax-hostd
 channels: [stable, beta]
-update_install: manual-only-via-hostd
+cli_default_channel: stable
+cli_local_archive: true
 persistence_invariant: app-disposable-data-persistent
 setup_url: /setup?t=<one-time-token>
 pairing_command: /shmax_connect <CODE>
@@ -159,16 +179,24 @@ OTP/QR/телефона в SHMAX. Молчавшим участникам не �
 конкретной группы: предупреждение Privacy Mode означает лишь отсутствие
 подтверждения отключения режима. Проверяйте права и живое сообщение.
 
-## Чистая установка: hostd/boot
+## Первая установка и запуск служб
 
-Установка требует полного архива, а не одиночного install.sh. Hostd — Python daemon
-в отдельном `/opt/shmax-hostd` с минимальным venv для hostd/CLI/update/backup, без Node.
-Сервис сам слушает `/run/shmax/hostd.sock` (root:shmax 0660, каталог 0750);
-container path — `/run/shmax/hostd/hostd.sock` через read-only directory mount.
-Socket activation unit не нужен. Boot-unit имеет конкретный ExecStart
-`/opt/shmax/boot/shmax-boot.sh`, зависит от hostd и читает bind/port из `.env`.
-`systemd-analyze verify` и проверка запуска/прав/доступа к сокету обязательны;
-критический сбой не должен заканчиваться успешным баннером инсталлятора.
+На чистом сервере Debian 13 amd64 запустите [`install.sh` из корня репозитория](../install.sh)
+с правами root.
+Он скачает и проверит полный архив стабильного выпуска, затем запустит
+`deploy/installer/install.sh` из архива. Для [ручной установки](ru/installation.md#ручная-установка-из-архива)
+скачайте и проверьте архив самостоятельно. В архиве исходников нет собранной панели.
+
+Служба `shmax-hostd` использует отдельное окружение Python в `/opt/shmax-hostd`.
+Node.js для неё не нужен. Служба сама открывает сокет `/run/shmax/hostd.sock`
+(`root:shmax`, `0660`, каталог `0750`). В контейнере он доступен по пути
+`/run/shmax/hostd/hostd.sock` через каталог, смонтированный только для чтения.
+
+При загрузке `shmax-boot.service` ждёт запуска Docker и `shmax-hostd`, затем
+запускает `/opt/shmax/boot/shmax-boot.sh`. Скрипт читает адрес и порт из `.env`.
+Установщик проверяет обе службы командой `systemd-analyze verify`, права на
+сокет и доступ к нему от имени пользователя контейнера. Если проверка не
+прошла, установка не завершена.
 
 Локальная «Подпись в MAX» хранится только в существующем `telegram_users.nickname`. TG→MAX читает её из БД, затем использует Telegram-имя/@username. Один префикс для текста, ответов, caption и fallback; MAX→TG не меняется. Административный PATCH с CSRF, trim/clear, максимум 64 Unicode-символа без переносов и управляющих символов. Синхронизация участников никогда не меняет nickname или ACL.
 
